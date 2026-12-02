@@ -1,0 +1,88 @@
+{
+  "compared_to": "2026-12-01",
+  "gap_calendar_days": 1,
+  "gap_weekdays": 1,
+  "is_consecutive_cycle": true,
+  "prior_bar": "2026-11-30",
+  "today_bar": "2026-12-02",
+  "gap_weekdays_bars": 2,
+  "comparison_file": "prices_83fec32ac6_2018-01-01_latest_0.0.parquet",
+  "comparison_selection": "explicit",
+  "n_shared_dates": 2240,
+  "n_shared_tickers": 643,
+  "n_cells_compared": 1357284,
+  "n_price_cells_changed": 44456,
+  "frac_price_cells_changed": 0.0327536462523687,
+  "max_abs_rel_price_change": 0.011304766921844012,
+  "n_return_cells_compared": 1356641,
+  "n_return_cells_changed": 0,
+  "frac_return_cells_changed": 0.0,
+  "max_abs_return_change": 0.0,
+  "n_tickers_affected": 23,
+  "n_price_cells_noise_band": 676159,
+  "n_return_cells_noise_band": 839047,
+  "n_cells_appeared": 0,
+  "n_cells_vanished": 6,
+  "top_affected_tickers": [
+    {
+      "ticker": "BALL",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.0030267703375889132,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "BWA",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.0033743668356678302,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "EXPD",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.004067745088274233,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "HLT",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.00040742079852107427,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "HIG",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.004885016446315782,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "IBKR",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.0018981723941204898,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "KEY",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.010079234130374704,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "RF",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.010815429180293212,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "KO",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.005524977195962455,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "LMT",
+      "n_price_cells": 2240,
+      "max_abs_rel_change": 0.005896068083136918,
+      "n_return_cells": 0
+    }
+  ]
+}
