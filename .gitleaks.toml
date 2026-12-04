@@ -1,0 +1,12 @@
+title = "qr-alpha-lab gate"
+
+# Start from gitleaks' built-in rules for well-known key formats.
+[extend]
+useDefault = true
+
+# Add one rule for this project's own key format.
+[[rules]]
+id = "qrlab-api-key"
+description = "qr-alpha-lab API key"
+regex = '''QRLAB_[A-Z]{4}_[A-Z0-9]{16,}'''
+keywords = ["qrlab_"]
