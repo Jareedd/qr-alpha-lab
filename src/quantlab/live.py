@@ -88,8 +88,15 @@ class LiveCycleHeld(RuntimeError):
     """
 
 
+# New York wall-clock time after which a weekday's closing bar counts as
+# available: the 16:00 close plus a margin for the vendor to post the
+# final print. Before this time the latest *completed* session is the
+# previous weekday.
+SESSION_CLOSE_READY = dt.time(16, 30)
+
+
 def ny_session_date(now: dt.datetime | None = None) -> dt.date:
-    """Calendar date in America/New_York.
+    """The most recent New York weekday session whose close has passed.
 
     The runner clock is UTC. After midnight UTC it is still the previous
     evening in New York (EDT is UTC−4, EST is UTC−5), so a delayed cycle
@@ -98,12 +105,32 @@ def ny_session_date(now: dt.datetime | None = None) -> dt.date:
     directory. The following night's on-time run then shared the directory,
     could be served the previous session's panel (mtime under one day),
     and collided with the write-once record of that session.
+
+    The New York *calendar* date is not enough either (fixed 2026-12-09).
+    GitHub started the 22:30 UTC cron as late as 07:00 UTC the next
+    morning, which is 02:00 in New York: the calendar date is already the
+    next day, its session has not opened, and the session gate held the
+    cycle (``session_hold_2026-12-08`` and ``-09``) although the session
+    that had just closed was never recorded. A session only exists once
+    its close has printed, so before ``SESSION_CLOSE_READY`` on a weekday,
+    and on any Saturday or Sunday, the session is the previous weekday.
+
+    NYSE holidays are not modelled (no calendar dependency). A holiday
+    resolves to itself, finds no bar, and the session gate holds, as
+    before: there is no new close to record.
     """
     if now is None:
         now = dt.datetime.now(dt.timezone.utc)
     elif now.tzinfo is None:
         raise ValueError("ny_session_date requires a timezone-aware datetime")
-    return now.astimezone(ZoneInfo("America/New_York")).date()
+    ny = now.astimezone(ZoneInfo("America/New_York"))
+    day = ny.date()
+    if day.weekday() < 5 and ny.time() >= SESSION_CLOSE_READY:
+        return day
+    day -= dt.timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= dt.timedelta(days=1)
+    return day
 
 
 def live_cache_dir(now: dt.datetime | None = None, root: str = "data_cache") -> str:
@@ -581,6 +608,13 @@ def live_target_weights(
     return weights.iloc[0], predictions
 
 
+def already_recorded(out_dir: str, session: dt.date) -> list[str]:
+    """Write-once record files that already exist for ``session``."""
+    tag = session.isoformat()
+    names = (f"predictions_{tag}.csv", f"weights_{tag}.csv")
+    return [n for n in names if os.path.exists(os.path.join(out_dir, n))]
+
+
 def assert_write_once(paths: list[str], allow_overwrite: bool = False) -> None:
     """Refuse to clobber existing per-date live logs.
 
@@ -803,6 +837,15 @@ def run_daily(
     today_tag = session.isoformat()
     cache_dir = os.path.join("data_cache", f"live_{today_tag}")
     os.makedirs(out_dir, exist_ok=True)
+
+    # A late or repeated trigger for a session that is already on the
+    # record has nothing to do. Stop before any download: the write-once
+    # guard below would refuse anyway, but only after a network round trip,
+    # and as a crash that turns the nightly job red for a cycle that ran.
+    already = already_recorded(out_dir, session)
+    if already and not allow_overwrite:
+        logger.info("session %s already recorded (%s); nothing to do", today_tag, already)
+        return {"session": today_tag, "already_recorded": already, "submitted": False}
 
     current, changes = univ.fetch_sp500_tables(cache_dir=cache_dir)
     intervals = univ.build_membership_intervals(current, changes, start="2010-01-01")

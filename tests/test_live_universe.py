@@ -269,3 +269,49 @@ def test_panel_fingerprint_changes_when_the_asof_close_changes():
     assert a["n_cols"] == b["n_cols"]
     same = live.price_panel_fingerprint(prices.copy())
     assert same["sha256"] == a["sha256"]
+
+
+def test_ny_session_before_the_close_is_the_previous_session():
+    # 2026-12-09: GitHub started the 22:30 UTC cron at 07:01 UTC Wednesday,
+    # 02:01 EST. Wednesday's session had not opened; Tuesday's had closed
+    # and was never recorded. The old calendar-date rule held the cycle.
+    delayed = dt.datetime(2026, 12, 9, 7, 1, tzinfo=dt.timezone.utc)
+    assert live.ny_session_date(delayed) == dt.date(2026, 12, 8)
+    # Wednesday mid-session (15:00 EST): Wednesday's close does not exist yet.
+    intraday = dt.datetime(2026, 12, 9, 20, 0, tzinfo=dt.timezone.utc)
+    assert live.ny_session_date(intraday) == dt.date(2026, 12, 8)
+    # Wednesday 16:30 EST: the close has printed.
+    after_close = dt.datetime(2026, 12, 9, 21, 30, tzinfo=dt.timezone.utc)
+    assert live.ny_session_date(after_close) == dt.date(2026, 12, 9)
+
+
+def test_ny_session_on_weekends_and_monday_morning_is_friday():
+    friday_late = dt.datetime(2026, 12, 12, 7, 0, tzinfo=dt.timezone.utc)  # Sat 02:00
+    sunday = dt.datetime(2026, 12, 13, 18, 0, tzinfo=dt.timezone.utc)
+    monday_early = dt.datetime(2026, 12, 14, 12, 0, tzinfo=dt.timezone.utc)  # 07:00
+    for now in (friday_late, sunday, monday_early):
+        assert live.ny_session_date(now) == dt.date(2026, 12, 11)
+
+
+def test_already_recorded_session_is_a_no_op(tmp_path, monkeypatch):
+    # A repeated or late trigger for a recorded session must return before
+    # any network call, not crash the nightly job on the write-once guard.
+    session = dt.date(2026, 12, 8)
+    (tmp_path / "predictions_2026-12-08.csv").write_text("ticker,pred_raw\n")
+    (tmp_path / "weights_2026-12-08.csv").write_text("ticker,weight\n")
+    monkeypatch.setattr(live, "ny_session_date", lambda now=None: session)
+
+    from quantlab import universe as univ
+
+    def _no_network(*a, **k):
+        raise AssertionError("a recorded session must not download anything")
+
+    monkeypatch.setattr(univ, "fetch_sp500_tables", _no_network)
+    out = live.run_daily(out_dir=str(tmp_path), submit=False)
+    assert out["already_recorded"] == [
+        "predictions_2026-12-08.csv", "weights_2026-12-08.csv"
+    ]
+    assert out["submitted"] is False
+    assert sorted(os.listdir(tmp_path)) == [
+        "predictions_2026-12-08.csv", "weights_2026-12-08.csv"
+    ]
