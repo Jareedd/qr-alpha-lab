@@ -188,6 +188,13 @@ All out-of-sample, all net of costs, all at the true N for the Deflated Sharpe.
 DSR deflates for multiplicity, not for survivorship. No honest statistic
 rescues a dishonest universe.
 
+Turnover in this table is as originally reported. A 2026-12-09 review found
+it was annualised over the whole price history, warm-up years included, so
+these figures are understated by roughly 30–35% (corrected estimates: #1
+~5.0×, #2 ~9.5×, #4 ~3.2×, #5 ~4.7×, #6 ~7.3×, #7 ~7.8×; see
+`docs/review-plan.md`). Net Sharpe and DSR were computed from the actual cost
+series and are unaffected.
+
 **No equity configuration produced a defensible edge.** Best Deflated Sharpe
 0.04; no correctly-signed |t_NW| ≥ 2. The model-class ablation matters: linear,
 trees, and a shallow net on identical features and harness are all null, and
