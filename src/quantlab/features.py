@@ -87,11 +87,30 @@ def build_labels(
 
 
 def stack_panel(
-    features: dict[str, pd.DataFrame], labels: pd.DataFrame
+    features: dict[str, pd.DataFrame],
+    labels: pd.DataFrame,
+    require_label: bool = True,
 ) -> pd.DataFrame:
-    """Long-format panel: index (date, ticker), columns = features + 'label'."""
+    """Long-format panel: index (date, ticker), columns = features + 'label'.
+
+    ``require_label=True`` (the historical default) keeps only rows whose
+    forward label exists. That is right for TRAINING and for scoring IC,
+    and wrong for deciding what the strategy could trade: the label at t
+    needs the price at t + horizon, so a name that delists, is acquired,
+    or has a data gap within the next ``horizon`` days has no label at t.
+    Dropping those rows removes the name from the tradable cross-section
+    at t because of something that happens AFTER t -- a look-ahead filter
+    on the universe (fixed 2026-12-09; see docs/review-plan.md, finding 1).
+
+    ``require_label=False`` keeps every row whose features are complete;
+    ``label`` is NaN where the future is not observable. Walk-forward
+    training skips NaN labels, IC ignores them, and the backtest can hold
+    the name exactly as a live book could have.
+    """
     parts = {name: f.stack() for name, f in features.items()}
+    feature_cols = list(parts)
     parts["label"] = labels.stack()
-    panel = pd.DataFrame(parts).dropna()
+    panel = pd.DataFrame(parts)
+    panel = panel.dropna() if require_label else panel.dropna(subset=feature_cols)
     panel.index.names = ["date", "ticker"]
     return panel

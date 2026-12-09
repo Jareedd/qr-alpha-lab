@@ -1,8 +1,8 @@
 {
   "_comment": "Expected values for scripts/reproduce.py. Regenerated with --update; any change here must be explained in a research_log.md entry, because moving the expectation to match the code is how a reproducibility check quietly becomes decorative.",
-  "recorded_on": "2026-09-08",
+  "recorded_on": "2026-12-09",
   "environment": {
-    "python": "3.11.15",
+    "python": "3.11.18",
     "platform": "Linux x86_64",
     "numpy": "2.4.6",
     "pandas": "3.0.5",
@@ -28,7 +28,7 @@
       "mean_rank_ic": 0.06286314099595566,
       "sharpe_net": 0.8645821957617111,
       "dsr": 0.991946199409908,
-      "annual_turnover": 2.1699999999999995,
+      "annual_turnover": 3.268072289156626,
       "ic_tstat_newey_west": 2.0006101872547917,
       "n_days": 1992
     },

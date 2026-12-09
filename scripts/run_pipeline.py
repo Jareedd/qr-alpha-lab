@@ -117,6 +117,22 @@ def main() -> None:
         "data, where the 'seed' is the vendor snapshot. Recorded in the "
         "metrics JSON so an artifact names the config that produced it.",
     )
+    ap.add_argument(
+        "--execution-lag",
+        type=int,
+        default=0,
+        help="Extra sessions between the signal's close and the fill "
+        "(default 0 = fill at the same close, an MOC idealisation). "
+        "1 = trade one session later: a robustness diagnostic on the same "
+        "strategy, not a new alpha trial. Artifacts get a _lag tag.",
+    )
+    ap.add_argument(
+        "--drift",
+        action="store_true",
+        help="Hold shares, not constant weights, between rebalances and pay "
+        "costs to trade back from the drifted book. Execution-realism "
+        "diagnostic; artifacts get a _drift tag.",
+    )
     ap.add_argument("--out", default="results")
     ap.add_argument(
         "--fail-if-dsr-below",
@@ -220,15 +236,21 @@ def main() -> None:
         residualize=(args.label == "residual"),
         member_mask=member_mask,
     )
-    panel = features.stack_panel(feats, labels)
+    # require_label=False: a row is tradable when its FEATURES exist at t.
+    # Its forward label may be unobservable (the name delists within the
+    # horizon, or the sample ends); training and IC skip those rows, the
+    # backtest does not. Dropping them was a look-ahead universe filter
+    # (docs/review-plan.md, finding 1; fixed 2026-12-09).
+    panel = features.stack_panel(feats, labels, require_label=False)
     if member_mask is not None:
         # Defensive second gate: a (date, ticker) row survives only if the
         # name was in the index on that date.
         in_index = member_mask.stack()
         in_index.index.names = ["date", "ticker"]
         panel = panel[in_index.reindex(panel.index, fill_value=False)]
-    print(f"[features] panel: {len(panel):,} rows, {len(feats)} features, "
-          f"label={args.label}")
+    n_unlabeled = int(panel["label"].isna().sum())
+    print(f"[features] panel: {len(panel):,} rows ({n_unlabeled:,} tradable but "
+          f"unlabeled), {len(feats)} features, label={args.label}")
 
     splitter = validation.WalkForwardSplitter(embargo_days=args.horizon)
     preds = models.walk_forward_predict(panel, splitter, model_name=args.model)
@@ -269,7 +291,8 @@ def main() -> None:
         weights = risk.beta_neutralize_weights(weights, betas)
         print("[risk] weights projected to zero ex-ante beta at each rebalance")
 
-    result = backtest.run_backtest(weights, prices, cost_bps=args.cost_bps)
+    bt_kw = {"execution_lag": args.execution_lag, "drift": args.drift}
+    result = backtest.run_backtest(weights, prices, cost_bps=args.cost_bps, **bt_kw)
     stats = metrics.summary(
         result["net"], result["gross"], result["annual_turnover"], n_trials=args.n_trials
     )
@@ -288,7 +311,7 @@ def main() -> None:
     mom_w = baselines.momentum_baseline_weights(
         feats, preds.index, rebalance_every=rebalance_every
     )
-    mom_res = backtest.run_backtest(mom_w, prices, cost_bps=args.cost_bps)
+    mom_res = backtest.run_backtest(mom_w, prices, cost_bps=args.cost_bps, **bt_kw)
     ew = mkt.loc[result["net"].index[0] :]
     stats["baseline_mom_sharpe_net"] = metrics.sharpe(mom_res["net"])
     stats["baseline_ew_sharpe"] = metrics.sharpe(ew)
@@ -319,7 +342,7 @@ def main() -> None:
                 vol_tickers, start=str(prices.index[0].date())
             )
             adv = impact.dollar_adv(prices, volumes)
-            free = backtest.run_backtest(weights, prices, cost_bps=0.0)
+            free = backtest.run_backtest(weights, prices, cost_bps=0.0, **bt_kw)
             capacity = impact.capacity_curve(
                 weights, prices, adv, free["gross"], spread_bps=args.cost_bps
             )
@@ -342,6 +365,10 @@ def main() -> None:
         tag += f"_h{args.horizon}"
     if args.rebalance and args.rebalance != args.horizon:
         tag += f"_r{args.rebalance}"
+    if args.execution_lag:
+        tag += f"_lag{args.execution_lag}"
+    if args.drift:
+        tag += "_drift"
     if args.delisting_return is not None:
         tag += f"_dlret{round(args.delisting_return * 100):+d}"
     # Law #8: the artifact must name the config that produced it. Without
@@ -357,7 +384,11 @@ def main() -> None:
         "neutralize": args.neutralize,
         "cost_bps": args.cost_bps,
         "n_trials": args.n_trials,
+        "execution_lag": args.execution_lag,
+        "drift": args.drift,
+        "tradable_universe": "features_complete",  # not label_complete; see review-plan finding 1
     }
+    stats["n_unlabeled_rows_traded_universe"] = n_unlabeled
     with open(os.path.join(args.out, f"metrics_{tag}.json"), "w") as f:
         json.dump(stats, f, indent=2)
     if args.data == "sp500":
