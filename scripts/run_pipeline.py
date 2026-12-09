@@ -344,8 +344,12 @@ def main() -> None:
             adv = impact.dollar_adv(prices, volumes)
             free = backtest.run_backtest(weights, prices, cost_bps=0.0, **bt_kw)
             capacity = impact.capacity_curve(
-                weights, prices, adv, free["gross"], spread_bps=args.cost_bps
+                weights, prices, adv, free["gross"], spread_bps=args.cost_bps,
+                execution_lag=args.execution_lag,
             )
+            if args.drift:
+                print("[capacity] note: impact is charged on constant-weight "
+                      "trades; --drift changes the gross P&L, not the impact model")
             cap_dead = impact.capacity_at_zero(capacity)
             print(f"[capacity] adv coverage {capacity.attrs['adv_coverage']:.1%}; "
                   f"net SR by AUM:")

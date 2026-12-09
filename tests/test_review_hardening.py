@@ -201,3 +201,39 @@ def test_last_training_label_ends_before_the_test_window(h):
     for train, test in sp.split(dates):
         # label at the last train date uses prices through position +h
         assert pos[train[-1]] + h < pos[test[0]]
+
+
+# --- 6. ex-ante beta uses the beta known before the day ----------------------
+
+def test_risk_report_ex_ante_beta_uses_yesterdays_estimate():
+    from quantlab import risk
+
+    idx = pd.bdate_range("2024-01-01", periods=10)
+    w = pd.DataFrame({"A": 0.5, "B": -0.5}, index=idx)
+    # Betas are 1/1 through day 4 and jump to 3/1 from day 5. A book held on
+    # day 5 could only have known the day-4 estimate.
+    betas = pd.DataFrame({"A": 1.0, "B": 1.0}, index=idx)
+    betas.loc[idx[5]:, "A"] = 3.0
+    rets = pd.Series(0.001, index=idx)
+    rep = risk.risk_report(rets, rets, w, betas, {})
+    # Days 0-5 contribute 0 (day 0 has no prior estimate; days 1-5 see 1/1).
+    # Days 6-9 see 3/1 -> 0.5*3 - 0.5*1 = 1.0. The old same-day alignment
+    # would also have counted day 5 (mean 0.5).
+    expected = (1.0 * 4) / 10
+    assert rep["ex_ante_beta_mean_abs"] == pytest.approx(expected)
+
+
+def test_capacity_impact_honours_execution_lag():
+    from quantlab import impact
+
+    px = _prices(n_days=300, n_names=10)
+    vol = pd.DataFrame(1e6, index=px.index, columns=px.columns)
+    adv = impact.dollar_adv(px, vol)
+    reb = px.index[[200, 250]]
+    w = pd.DataFrame(0.0, index=reb, columns=px.columns)
+    w.iloc[0, :5], w.iloc[0, 5:] = 0.1, -0.1
+    w.iloc[1, :5], w.iloc[1, 5:] = -0.1, 0.1
+    c0 = impact.impact_costs(w, px, adv, aum=1e7)
+    c1 = impact.impact_costs(w, px, adv, aum=1e7, execution_lag=1)
+    assert c0.loc[px.index[201]] > 0 and c1.loc[px.index[201]] == 0
+    assert c1.loc[px.index[202]] > 0
