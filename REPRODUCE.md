@@ -81,7 +81,7 @@ python scripts/run_pipeline.py --data planted --seed 7 --fail-if-dsr-below 0.95
 | mean rank IC (OOS) | `0.062863` | ±0.001 |
 | Newey–West t-stat | `2.0006` | ±0.05 |
 | net Sharpe | `0.86458` | ±0.005 |
-| annual turnover | `2.17` | ±0.01 |
+| annual turnover | `3.268` | ±0.01 |
 | **DSR** | `0.991946` | ±0.005 |
 | OOS days | `1992` | exact |
 | **gate** | DSR ≥ 0.95 → PASS | binary |

@@ -137,7 +137,13 @@ def walk_forward_predict(
             model = Ridge(alpha=alpha)
         else:
             model = make_model(model_name)
-        model.fit(X[:train_end], y[:train_end])
+        # Rows whose forward label is not yet observable (NaN) carry no
+        # training information; they are still predicted when they fall in
+        # a test window (see features.stack_panel(require_label=False)).
+        fit_rows = np.isfinite(y[:train_end])
+        if not fit_rows.any():
+            continue
+        model.fit(X[:train_end][fit_rows], y[:train_end][fit_rows])
         p = model.predict(X[test_lo:test_hi])
         preds.append(pd.Series(p, index=panel.index[test_lo:test_hi]))
 

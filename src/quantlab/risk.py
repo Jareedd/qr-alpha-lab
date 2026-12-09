@@ -113,7 +113,11 @@ def risk_report(
     roll_beta = (roll_cov / roll_var).dropna()
 
     # Ex-ante portfolio beta at each date: w . beta with what was known then.
-    aligned_b = betas.reindex(daily_weights.index).reindex(
+    # ``daily_weights`` row t is the book that EARNS day t's return; the beta
+    # known before that day is the one estimated through t-1. Using row t's
+    # beta (which includes day t's return) made the "ex-ante" figure peek at
+    # the day it describes (fixed 2026-12-09, reporting only).
+    aligned_b = betas.shift(1).reindex(daily_weights.index).reindex(
         columns=daily_weights.columns
     )
     port_beta = (daily_weights * aligned_b).sum(axis=1)

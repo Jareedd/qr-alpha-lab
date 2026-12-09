@@ -50,6 +50,7 @@ def impact_costs(
     k: float = 1.0,
     spread_bps: float = 10.0,
     vol_window: int = 63,
+    execution_lag: int = 0,
 ) -> pd.Series:
     """Daily cost drag (as a return) of trading ``weights`` at ``aum`` dollars.
 
@@ -62,7 +63,9 @@ def impact_costs(
     # Same convention as backtest.run_backtest: weights chosen at t take
     # effect (and are traded, and pay costs) at t+1, the day they start
     # earning returns.
-    daily_w = weights.reindex(prices.index).ffill().shift(1).fillna(0.0)
+    # ``execution_lag`` matches backtest.run_backtest so a lagged backtest
+    # is not costed on the un-lagged trade dates.
+    daily_w = weights.reindex(prices.index).ffill().shift(1 + execution_lag).fillna(0.0)
     dw = daily_w.diff().abs()
 
     rets = prices.pct_change(fill_method=None)
@@ -86,6 +89,7 @@ def capacity_curve(
     aums: tuple[float, ...] = (1e6, 1e7, 5e7, 1e8, 5e8, 1e9),
     k: float = 1.0,
     spread_bps: float = 10.0,
+    execution_lag: int = 0,
 ) -> pd.DataFrame:
     """Net Sharpe / return / cost drag as a function of AUM.
 
@@ -96,7 +100,8 @@ def capacity_curve(
     start = gross_returns.index[0]
     for aum in aums:
         costs = impact_costs(
-            weights, prices, adv, aum=aum, k=k, spread_bps=spread_bps
+            weights, prices, adv, aum=aum, k=k, spread_bps=spread_bps,
+            execution_lag=execution_lag,
         ).loc[start:]
         net = gross_returns - costs
         ann_cost = float(costs.mean() * TRADING_DAYS)
