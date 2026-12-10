@@ -1,0 +1,88 @@
+{
+  "compared_to": "2026-12-08",
+  "gap_calendar_days": 1,
+  "gap_weekdays": 1,
+  "is_consecutive_cycle": true,
+  "prior_bar": "2026-12-07",
+  "today_bar": "2026-12-09",
+  "gap_weekdays_bars": 2,
+  "comparison_file": "prices_69a306fd85_2018-01-01_latest_0.0.parquet",
+  "comparison_selection": "explicit",
+  "n_shared_dates": 2245,
+  "n_shared_tickers": 647,
+  "n_cells_compared": 1358712,
+  "n_price_cells_changed": 18260,
+  "frac_price_cells_changed": 0.013439198299566059,
+  "max_abs_rel_price_change": 0.009939643290852729,
+  "n_return_cells_compared": 1358065,
+  "n_return_cells_changed": 1,
+  "frac_return_cells_changed": 7.363417804007909e-07,
+  "max_abs_return_change": 0.0031955864973073345,
+  "n_tickers_affected": 15,
+  "n_price_cells_noise_band": 695409,
+  "n_return_cells_noise_band": 834674,
+  "n_cells_appeared": 1,
+  "n_cells_vanished": 0,
+  "top_affected_tickers": [
+    {
+      "ticker": "AEE",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.0066196317368142354,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "BLK",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.005053362405840978,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "HPE",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.0036037295244207845,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "NXPI",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.003975804618345347,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "KSS",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.005142567655466501,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "JKHY",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.003757022658447906,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "HPQ",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.009939643290852729,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "ROST",
+      "n_price_cells": 2245,
+      "max_abs_rel_change": 0.0022620403610876805,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "CAM",
+      "n_price_cells": 290,
+      "max_abs_rel_change": 0.0032090431447963086,
+      "n_return_cells": 1
+    },
+    {
+      "ticker": "O",
+      "n_price_cells": 5,
+      "max_abs_rel_change": 1.3074589583217389e-06,
+      "n_return_cells": 0
+    }
+  ]
+}
