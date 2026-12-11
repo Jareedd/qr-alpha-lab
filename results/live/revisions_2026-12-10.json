@@ -1,0 +1,88 @@
+{
+  "compared_to": "2026-12-09",
+  "gap_calendar_days": 1,
+  "gap_weekdays": 1,
+  "is_consecutive_cycle": true,
+  "prior_bar": "2026-12-09",
+  "today_bar": "2026-12-10",
+  "gap_weekdays_bars": 1,
+  "comparison_file": "prices_69a306fd85_2018-01-01_latest_0.0.parquet",
+  "comparison_selection": "explicit",
+  "n_shared_dates": 2247,
+  "n_shared_tickers": 647,
+  "n_cells_compared": 1359989,
+  "n_price_cells_changed": 22471,
+  "frac_price_cells_changed": 0.016522927758974522,
+  "max_abs_rel_price_change": 0.009920692493306627,
+  "n_return_cells_compared": 1359342,
+  "n_return_cells_changed": 0,
+  "frac_return_cells_changed": 0.0,
+  "max_abs_return_change": 0.0,
+  "n_tickers_affected": 11,
+  "n_price_cells_noise_band": 692416,
+  "n_return_cells_noise_band": 835721,
+  "n_cells_appeared": 0,
+  "n_cells_vanished": 0,
+  "top_affected_tickers": [
+    {
+      "ticker": "BDX",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.005012369367111691,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "BR",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.005557558798815476,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "GPN",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.002705395028024915,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "OXY",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.005147805319297372,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "PEG",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.008855990683797943,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "PPL",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.008204495594143602,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "SPG",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.009920692493306627,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "TRV",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.0030782688131429925,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "SRE",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.008007299340617835,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "VFC",
+      "n_price_cells": 2247,
+      "max_abs_rel_change": 0.004765239217922379,
+      "n_return_cells": 0
+    }
+  ]
+}
