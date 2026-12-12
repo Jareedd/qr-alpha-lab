@@ -1,0 +1,3005 @@
+{
+  "source": "ftp2.interactivebrokers.com/usa.txt",
+  "file_stamp": "2026-12-12 06:48:08",
+  "universe_asof": "2026-12-11",
+  "fetched_at_utc": "2026-12-12T11:58:31+00:00",
+  "n_symbols_in_file": 20048,
+  "n_skipped_lines": 155,
+  "universe_size": 500,
+  "universe_covered": 498,
+  "fee_rate_percentiles_full_file": {
+    "50": 1.2254,
+    "90": 18.4101,
+    "99": 164.1107
+  },
+  "names": {
+    "A": {
+      "fee_rate": 0.4298,
+      "rebate_rate": 3.7002,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "AAPL": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "ABBV": {
+      "fee_rate": 0.3852,
+      "rebate_rate": 3.7448,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "ABNB": {
+      "fee_rate": 0.3479,
+      "rebate_rate": 3.7821,
+      "available": 7800000,
+      "available_capped": false
+    },
+    "ABT": {
+      "fee_rate": 0.2664,
+      "rebate_rate": 3.8636,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "ACGL": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "ACN": {
+      "fee_rate": 0.2926,
+      "rebate_rate": 3.8374,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "ADBE": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 5000000,
+      "available_capped": false
+    },
+    "ADI": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3300000,
+      "available_capped": false
+    },
+    "ADM": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 5900000,
+      "available_capped": false
+    },
+    "ADP": {
+      "fee_rate": 0.3009,
+      "rebate_rate": 3.8291,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "ADSK": {
+      "fee_rate": 0.4082,
+      "rebate_rate": 3.7218,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "AEE": {
+      "fee_rate": 0.2661,
+      "rebate_rate": 3.8639,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "AEP": {
+      "fee_rate": 0.3105,
+      "rebate_rate": 3.8195,
+      "available": 3600000,
+      "available_capped": false
+    },
+    "AFL": {
+      "fee_rate": 0.2876,
+      "rebate_rate": 3.8424,
+      "available": 5000000,
+      "available_capped": false
+    },
+    "AIG": {
+      "fee_rate": 0.2949,
+      "rebate_rate": 3.8351,
+      "available": 5700000,
+      "available_capped": false
+    },
+    "AIZ": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 350000,
+      "available_capped": false
+    },
+    "AJG": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "AKAM": {
+      "fee_rate": 0.4102,
+      "rebate_rate": 3.7198,
+      "available": 400000,
+      "available_capped": false
+    },
+    "ALB": {
+      "fee_rate": 0.2918,
+      "rebate_rate": 3.8382,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "ALGN": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 500000,
+      "available_capped": false
+    },
+    "ALL": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "ALLE": {
+      "fee_rate": 0.4099,
+      "rebate_rate": 3.7201,
+      "available": 600000,
+      "available_capped": false
+    },
+    "AMAT": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 4900000,
+      "available_capped": false
+    },
+    "AMCR": {
+      "fee_rate": 0.3204,
+      "rebate_rate": 3.8096,
+      "available": 4300000,
+      "available_capped": false
+    },
+    "AMD": {
+      "fee_rate": 0.2813,
+      "rebate_rate": 3.8487,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "AME": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "AMGN": {
+      "fee_rate": 0.2882,
+      "rebate_rate": 3.8418,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "AMP": {
+      "fee_rate": 0.4112,
+      "rebate_rate": 3.7188,
+      "available": 950000,
+      "available_capped": false
+    },
+    "AMT": {
+      "fee_rate": 0.2817,
+      "rebate_rate": 3.8483,
+      "available": 3800000,
+      "available_capped": false
+    },
+    "AMZN": {
+      "fee_rate": 0.3184,
+      "rebate_rate": 3.8116,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "ANET": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 9200000,
+      "available_capped": false
+    },
+    "AON": {
+      "fee_rate": 0.4274,
+      "rebate_rate": 3.7026,
+      "available": 1600000,
+      "available_capped": false
+    },
+    "AOS": {
+      "fee_rate": 0.2814,
+      "rebate_rate": 3.8486,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "APA": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4900000,
+      "available_capped": false
+    },
+    "APD": {
+      "fee_rate": 0.2592,
+      "rebate_rate": 3.8708,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "APH": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "APO": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "APP": {
+      "fee_rate": 0.3432,
+      "rebate_rate": 3.7868,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "APTV": {
+      "fee_rate": 0.3107,
+      "rebate_rate": 3.8193,
+      "available": 2800000,
+      "available_capped": false
+    },
+    "ARE": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3600000,
+      "available_capped": false
+    },
+    "ARES": {
+      "fee_rate": 0.3969,
+      "rebate_rate": 3.7331,
+      "available": 350000,
+      "available_capped": false
+    },
+    "ATO": {
+      "fee_rate": 0.3132,
+      "rebate_rate": 3.8168,
+      "available": 3000000,
+      "available_capped": false
+    },
+    "AVGO": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "AVY": {
+      "fee_rate": 0.2999,
+      "rebate_rate": 3.8301,
+      "available": 750000,
+      "available_capped": false
+    },
+    "AWK": {
+      "fee_rate": 0.3091,
+      "rebate_rate": 3.8209,
+      "available": 500000,
+      "available_capped": false
+    },
+    "AXON": {
+      "fee_rate": 0.3644,
+      "rebate_rate": 3.7656,
+      "available": 750000,
+      "available_capped": false
+    },
+    "AXP": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2700000,
+      "available_capped": false
+    },
+    "AZO": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 100000,
+      "available_capped": false
+    },
+    "BA": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "BAC": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "BALL": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "BAX": {
+      "fee_rate": 0.2729,
+      "rebate_rate": 3.8571,
+      "available": 4900000,
+      "available_capped": false
+    },
+    "BBY": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "BDX": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "BE": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "BEN": {
+      "fee_rate": 0.3126,
+      "rebate_rate": 3.8174,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "BG": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "BIIB": {
+      "fee_rate": 0.4136,
+      "rebate_rate": 3.7164,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "BKNG": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 5600000,
+      "available_capped": false
+    },
+    "BKR": {
+      "fee_rate": 0.292,
+      "rebate_rate": 3.838,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "BLK": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 650000,
+      "available_capped": false
+    },
+    "BMY": {
+      "fee_rate": 0.3574,
+      "rebate_rate": 3.7726,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "BNY": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 5800000,
+      "available_capped": false
+    },
+    "BR": {
+      "fee_rate": 0.3107,
+      "rebate_rate": 3.8193,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "BRO": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4500000,
+      "available_capped": false
+    },
+    "BSX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "BX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 6600000,
+      "available_capped": false
+    },
+    "BXP": {
+      "fee_rate": 0.3457,
+      "rebate_rate": 3.7843,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "C": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CAH": {
+      "fee_rate": 0.3167,
+      "rebate_rate": 3.8133,
+      "available": 2600000,
+      "available_capped": false
+    },
+    "CARR": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 6500000,
+      "available_capped": false
+    },
+    "CASY": {
+      "fee_rate": 0.2738,
+      "rebate_rate": 3.8562,
+      "available": 200000,
+      "available_capped": false
+    },
+    "CAT": {
+      "fee_rate": 0.2778,
+      "rebate_rate": 3.8522,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "CB": {
+      "fee_rate": 0.4116,
+      "rebate_rate": 3.7184,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "CBOE": {
+      "fee_rate": 0.2798,
+      "rebate_rate": 3.8502,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "CBRE": {
+      "fee_rate": 0.2843,
+      "rebate_rate": 3.8457,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "CCI": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4800000,
+      "available_capped": false
+    },
+    "CCL": {
+      "fee_rate": 0.2577,
+      "rebate_rate": 3.8723,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CDNS": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "CDW": {
+      "fee_rate": 0.2768,
+      "rebate_rate": 3.8532,
+      "available": 850000,
+      "available_capped": false
+    },
+    "CEG": {
+      "fee_rate": 0.3069,
+      "rebate_rate": 3.8231,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "CF": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1600000,
+      "available_capped": false
+    },
+    "CFG": {
+      "fee_rate": 0.2584,
+      "rebate_rate": 3.8716,
+      "available": 7000000,
+      "available_capped": false
+    },
+    "CHD": {
+      "fee_rate": 0.2996,
+      "rebate_rate": 3.8304,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "CHRW": {
+      "fee_rate": 0.4134,
+      "rebate_rate": 3.7166,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "CHTR": {
+      "fee_rate": 0.2928,
+      "rebate_rate": 3.8372,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "CI": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "CIEN": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "CINF": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "CL": {
+      "fee_rate": 0.2753,
+      "rebate_rate": 3.8547,
+      "available": 8300000,
+      "available_capped": false
+    },
+    "CLX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "CMCSA": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CME": {
+      "fee_rate": 0.409,
+      "rebate_rate": 3.721,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "CMG": {
+      "fee_rate": 0.2802,
+      "rebate_rate": 3.8498,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CMI": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "CMS": {
+      "fee_rate": 0.4263,
+      "rebate_rate": 3.7037,
+      "available": 3000000,
+      "available_capped": false
+    },
+    "CNC": {
+      "fee_rate": 0.4128,
+      "rebate_rate": 3.7172,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CNP": {
+      "fee_rate": 0.2671,
+      "rebate_rate": 3.8629,
+      "available": 4000000,
+      "available_capped": false
+    },
+    "COF": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 6100000,
+      "available_capped": false
+    },
+    "COHR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "COIN": {
+      "fee_rate": 0.3397,
+      "rebate_rate": 3.7903,
+      "available": 7800000,
+      "available_capped": false
+    },
+    "COO": {
+      "fee_rate": 0.4318,
+      "rebate_rate": 3.6982,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "COP": {
+      "fee_rate": 0.2609,
+      "rebate_rate": 3.8691,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "COR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "COST": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1600000,
+      "available_capped": false
+    },
+    "CPAY": {
+      "fee_rate": 0.3055,
+      "rebate_rate": 3.8245,
+      "available": 900000,
+      "available_capped": false
+    },
+    "CPRT": {
+      "fee_rate": 0.2909,
+      "rebate_rate": 3.8391,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CPT": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "CRH": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 6600000,
+      "available_capped": false
+    },
+    "CRL": {
+      "fee_rate": 0.2718,
+      "rebate_rate": 3.8582,
+      "available": 350000,
+      "available_capped": false
+    },
+    "CRM": {
+      "fee_rate": 0.4291,
+      "rebate_rate": 3.7009,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "CRWD": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 8500000,
+      "available_capped": false
+    },
+    "CSCO": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CSGP": {
+      "fee_rate": 0.3621,
+      "rebate_rate": 3.7679,
+      "available": 6700000,
+      "available_capped": false
+    },
+    "CSX": {
+      "fee_rate": 0.4947,
+      "rebate_rate": 3.6353,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "CTAS": {
+      "fee_rate": 0.3849,
+      "rebate_rate": 3.7451,
+      "available": 2800000,
+      "available_capped": false
+    },
+    "CTSH": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 5200000,
+      "available_capped": false
+    },
+    "CVNA": {
+      "fee_rate": 0.4042,
+      "rebate_rate": 3.7258,
+      "available": 4200000,
+      "available_capped": false
+    },
+    "CVS": {
+      "fee_rate": 0.2848,
+      "rebate_rate": 3.8452,
+      "available": 9800000,
+      "available_capped": false
+    },
+    "CVX": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 9700000,
+      "available_capped": false
+    },
+    "D": {
+      "fee_rate": 0.3075,
+      "rebate_rate": 3.8225,
+      "available": 5900000,
+      "available_capped": false
+    },
+    "DAL": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 7300000,
+      "available_capped": false
+    },
+    "DASH": {
+      "fee_rate": 0.3932,
+      "rebate_rate": 3.7368,
+      "available": 3600000,
+      "available_capped": false
+    },
+    "DD": {
+      "fee_rate": 0.3088,
+      "rebate_rate": 3.8212,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "DDOG": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "DE": {
+      "fee_rate": 0.4012,
+      "rebate_rate": 3.7288,
+      "available": 900000,
+      "available_capped": false
+    },
+    "DECK": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3000000,
+      "available_capped": false
+    },
+    "DELL": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "DG": {
+      "fee_rate": 0.3849,
+      "rebate_rate": 3.7451,
+      "available": 4200000,
+      "available_capped": false
+    },
+    "DGX": {
+      "fee_rate": 0.4148,
+      "rebate_rate": 3.7152,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "DHI": {
+      "fee_rate": 0.475,
+      "rebate_rate": 3.655,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "DHR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3800000,
+      "available_capped": false
+    },
+    "DIS": {
+      "fee_rate": 0.3409,
+      "rebate_rate": 3.7891,
+      "available": 7700000,
+      "available_capped": false
+    },
+    "DLR": {
+      "fee_rate": 0.3567,
+      "rebate_rate": 3.7733,
+      "available": 3000000,
+      "available_capped": false
+    },
+    "DLTR": {
+      "fee_rate": 0.299,
+      "rebate_rate": 3.831,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "DOC": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4600000,
+      "available_capped": false
+    },
+    "DOV": {
+      "fee_rate": 0.4298,
+      "rebate_rate": 3.7002,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "DOW": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "DPZ": {
+      "fee_rate": 0.4187,
+      "rebate_rate": 3.7113,
+      "available": 250000,
+      "available_capped": false
+    },
+    "DRI": {
+      "fee_rate": 0.2905,
+      "rebate_rate": 3.8395,
+      "available": 400000,
+      "available_capped": false
+    },
+    "DTE": {
+      "fee_rate": 0.4102,
+      "rebate_rate": 3.7198,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "DUK": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "DVA": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 650000,
+      "available_capped": false
+    },
+    "DVN": {
+      "fee_rate": 0.298,
+      "rebate_rate": 3.832,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "DXCM": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "EBAY": {
+      "fee_rate": 0.4953,
+      "rebate_rate": 3.6347,
+      "available": 3800000,
+      "available_capped": false
+    },
+    "ECHO": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "ECL": {
+      "fee_rate": 0.4267,
+      "rebate_rate": 3.7033,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "ED": {
+      "fee_rate": 0.2764,
+      "rebate_rate": 3.8536,
+      "available": 4300000,
+      "available_capped": false
+    },
+    "EFX": {
+      "fee_rate": 0.2871,
+      "rebate_rate": 3.8429,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "EG": {
+      "fee_rate": 0.413,
+      "rebate_rate": 3.717,
+      "available": 550000,
+      "available_capped": false
+    },
+    "EIX": {
+      "fee_rate": 0.4297,
+      "rebate_rate": 3.7003,
+      "available": 9200000,
+      "available_capped": false
+    },
+    "EL": {
+      "fee_rate": 0.4298,
+      "rebate_rate": 3.7002,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "ELV": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "EME": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 700000,
+      "available_capped": false
+    },
+    "EMR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4400000,
+      "available_capped": false
+    },
+    "EOG": {
+      "fee_rate": 0.3593,
+      "rebate_rate": 3.7707,
+      "available": 4200000,
+      "available_capped": false
+    },
+    "EQIX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 750000,
+      "available_capped": false
+    },
+    "EQT": {
+      "fee_rate": 0.3066,
+      "rebate_rate": 3.8234,
+      "available": 5800000,
+      "available_capped": false
+    },
+    "ERIE": {
+      "fee_rate": 0.3223,
+      "rebate_rate": 3.8077,
+      "available": 650000,
+      "available_capped": false
+    },
+    "ES": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 5900000,
+      "available_capped": false
+    },
+    "ESS": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "ETN": {
+      "fee_rate": 0.2797,
+      "rebate_rate": 3.8503,
+      "available": 650000,
+      "available_capped": false
+    },
+    "ETR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4700000,
+      "available_capped": false
+    },
+    "EVRG": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "EW": {
+      "fee_rate": 0.273,
+      "rebate_rate": 3.857,
+      "available": 6600000,
+      "available_capped": false
+    },
+    "EXC": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 9600000,
+      "available_capped": false
+    },
+    "EXE": {
+      "fee_rate": 0.2685,
+      "rebate_rate": 3.8615,
+      "available": 3300000,
+      "available_capped": false
+    },
+    "EXPD": {
+      "fee_rate": 0.3242,
+      "rebate_rate": 3.8058,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "EXPE": {
+      "fee_rate": 0.4217,
+      "rebate_rate": 3.7083,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "EXR": {
+      "fee_rate": 0.2796,
+      "rebate_rate": 3.8504,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "F": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "FANG": {
+      "fee_rate": 0.2799,
+      "rebate_rate": 3.8501,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "FAST": {
+      "fee_rate": 0.4134,
+      "rebate_rate": 3.7166,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "FCX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "FDS": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 800000,
+      "available_capped": false
+    },
+    "FDX": {
+      "fee_rate": 0.2701,
+      "rebate_rate": 3.8599,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "FE": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 4200000,
+      "available_capped": false
+    },
+    "FERG": {
+      "fee_rate": 0.3781,
+      "rebate_rate": 3.7519,
+      "available": 1600000,
+      "available_capped": false
+    },
+    "FFIV": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "FICO": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 300000,
+      "available_capped": false
+    },
+    "FIS": {
+      "fee_rate": 0.2575,
+      "rebate_rate": 3.8725,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "FISV": {
+      "fee_rate": 0.2533,
+      "rebate_rate": 3.8767,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "FITB": {
+      "fee_rate": 0.2872,
+      "rebate_rate": 3.8428,
+      "available": 6300000,
+      "available_capped": false
+    },
+    "FIX": {
+      "fee_rate": 0.4671,
+      "rebate_rate": 3.6629,
+      "available": 500000,
+      "available_capped": false
+    },
+    "FLEX": {
+      "fee_rate": 0.309,
+      "rebate_rate": 3.821,
+      "available": 4700000,
+      "available_capped": false
+    },
+    "FOX": {
+      "fee_rate": 0.449,
+      "rebate_rate": 3.681,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "FOXA": {
+      "fee_rate": 0.3325,
+      "rebate_rate": 3.7975,
+      "available": 6900000,
+      "available_capped": false
+    },
+    "FRT": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "FSLR": {
+      "fee_rate": 0.3092,
+      "rebate_rate": 3.8208,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "FTNT": {
+      "fee_rate": 0.3132,
+      "rebate_rate": 3.8168,
+      "available": 6500000,
+      "available_capped": false
+    },
+    "FTV": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4400000,
+      "available_capped": false
+    },
+    "GD": {
+      "fee_rate": 0.3371,
+      "rebate_rate": 3.7929,
+      "available": 2900000,
+      "available_capped": false
+    },
+    "GDDY": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "GE": {
+      "fee_rate": 0.4283,
+      "rebate_rate": 3.7017,
+      "available": 5500000,
+      "available_capped": false
+    },
+    "GEHC": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 5400000,
+      "available_capped": false
+    },
+    "GEN": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 5600000,
+      "available_capped": false
+    },
+    "GEV": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "GILD": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 5700000,
+      "available_capped": false
+    },
+    "GIS": {
+      "fee_rate": 0.295,
+      "rebate_rate": 3.835,
+      "available": 4700000,
+      "available_capped": false
+    },
+    "GL": {
+      "fee_rate": 0.3915,
+      "rebate_rate": 3.7385,
+      "available": 950000,
+      "available_capped": false
+    },
+    "GLW": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 8700000,
+      "available_capped": false
+    },
+    "GM": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "GNRC": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 950000,
+      "available_capped": false
+    },
+    "GOOG": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "GOOGL": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "GPC": {
+      "fee_rate": 0.4133,
+      "rebate_rate": 3.7167,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "GPN": {
+      "fee_rate": 0.2517,
+      "rebate_rate": 3.8783,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "GRMN": {
+      "fee_rate": 0.2946,
+      "rebate_rate": 3.8354,
+      "available": 750000,
+      "available_capped": false
+    },
+    "GS": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "GWW": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 450000,
+      "available_capped": false
+    },
+    "HAL": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "HAS": {
+      "fee_rate": 0.266,
+      "rebate_rate": 3.864,
+      "available": 2900000,
+      "available_capped": false
+    },
+    "HBAN": {
+      "fee_rate": 0.2884,
+      "rebate_rate": 3.8416,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "HCA": {
+      "fee_rate": 0.3168,
+      "rebate_rate": 3.8132,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "HD": {
+      "fee_rate": 0.4244,
+      "rebate_rate": 3.7056,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "HIG": {
+      "fee_rate": 0.4746,
+      "rebate_rate": 3.6554,
+      "available": 3800000,
+      "available_capped": false
+    },
+    "HII": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 450000,
+      "available_capped": false
+    },
+    "HLT": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "HON": {
+      "fee_rate": 0.3176,
+      "rebate_rate": 3.8124,
+      "available": 2900000,
+      "available_capped": false
+    },
+    "HOOD": {
+      "fee_rate": 0.413,
+      "rebate_rate": 3.717,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "HPE": {
+      "fee_rate": 0.363,
+      "rebate_rate": 3.767,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "HPQ": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "HRL": {
+      "fee_rate": 0.3651,
+      "rebate_rate": 3.7649,
+      "available": 8600000,
+      "available_capped": false
+    },
+    "HSIC": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 300000,
+      "available_capped": false
+    },
+    "HST": {
+      "fee_rate": 0.3028,
+      "rebate_rate": 3.8272,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "HSY": {
+      "fee_rate": 0.4137,
+      "rebate_rate": 3.7163,
+      "available": 550000,
+      "available_capped": false
+    },
+    "HUBB": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 600000,
+      "available_capped": false
+    },
+    "HUM": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "HWM": {
+      "fee_rate": 0.2509,
+      "rebate_rate": 3.8791,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "IBKR": {
+      "fee_rate": 0.3084,
+      "rebate_rate": 3.8216,
+      "available": 4500000,
+      "available_capped": false
+    },
+    "IBM": {
+      "fee_rate": 0.3016,
+      "rebate_rate": 3.8284,
+      "available": 5600000,
+      "available_capped": false
+    },
+    "ICE": {
+      "fee_rate": 0.4098,
+      "rebate_rate": 3.7202,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "IDXX": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 700000,
+      "available_capped": false
+    },
+    "IEX": {
+      "fee_rate": 0.3878,
+      "rebate_rate": 3.7422,
+      "available": 1200000,
+      "available_capped": false
+    },
+    "IFF": {
+      "fee_rate": 0.2594,
+      "rebate_rate": 3.8706,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "ILMN": {
+      "fee_rate": 0.413,
+      "rebate_rate": 3.717,
+      "available": 2700000,
+      "available_capped": false
+    },
+    "INCY": {
+      "fee_rate": 0.473,
+      "rebate_rate": 3.657,
+      "available": 4200000,
+      "available_capped": false
+    },
+    "INTC": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "INTU": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "INVH": {
+      "fee_rate": 0.4093,
+      "rebate_rate": 3.7207,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "IP": {
+      "fee_rate": 0.4298,
+      "rebate_rate": 3.7002,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "IQV": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "IR": {
+      "fee_rate": 0.36,
+      "rebate_rate": 3.77,
+      "available": 2800000,
+      "available_capped": false
+    },
+    "IRM": {
+      "fee_rate": 0.3765,
+      "rebate_rate": 3.7535,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "ISRG": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "IT": {
+      "fee_rate": 0.2796,
+      "rebate_rate": 3.8504,
+      "available": 950000,
+      "available_capped": false
+    },
+    "ITW": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "IVZ": {
+      "fee_rate": 0.3722,
+      "rebate_rate": 3.7578,
+      "available": 5000000,
+      "available_capped": false
+    },
+    "J": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "JBHT": {
+      "fee_rate": 0.3432,
+      "rebate_rate": 3.7868,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "JBL": {
+      "fee_rate": 0.2832,
+      "rebate_rate": 3.8468,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "JCI": {
+      "fee_rate": 0.282,
+      "rebate_rate": 3.848,
+      "available": 5200000,
+      "available_capped": false
+    },
+    "JKHY": {
+      "fee_rate": 0.2896,
+      "rebate_rate": 3.8404,
+      "available": 500000,
+      "available_capped": false
+    },
+    "JNJ": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 9600000,
+      "available_capped": false
+    },
+    "JPM": {
+      "fee_rate": 0.4298,
+      "rebate_rate": 3.7002,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "KDP": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "KEY": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 8100000,
+      "available_capped": false
+    },
+    "KEYS": {
+      "fee_rate": 0.4297,
+      "rebate_rate": 3.7003,
+      "available": 2100000,
+      "available_capped": false
+    },
+    "KHC": {
+      "fee_rate": 0.4109,
+      "rebate_rate": 3.7191,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "KIM": {
+      "fee_rate": 0.4108,
+      "rebate_rate": 3.7192,
+      "available": 7600000,
+      "available_capped": false
+    },
+    "KKR": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 6400000,
+      "available_capped": false
+    },
+    "KLAC": {
+      "fee_rate": 0.2785,
+      "rebate_rate": 3.8515,
+      "available": 7700000,
+      "available_capped": false
+    },
+    "KMB": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 6100000,
+      "available_capped": false
+    },
+    "KMI": {
+      "fee_rate": 0.3667,
+      "rebate_rate": 3.7633,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "KO": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "KR": {
+      "fee_rate": 0.2731,
+      "rebate_rate": 3.8569,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "L": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "LDOS": {
+      "fee_rate": 0.29,
+      "rebate_rate": 3.84,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "LEN": {
+      "fee_rate": 0.2875,
+      "rebate_rate": 3.8425,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "LH": {
+      "fee_rate": 0.4281,
+      "rebate_rate": 3.7019,
+      "available": 800000,
+      "available_capped": false
+    },
+    "LHX": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2600000,
+      "available_capped": false
+    },
+    "LII": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 150000,
+      "available_capped": false
+    },
+    "LIN": {
+      "fee_rate": 0.3821,
+      "rebate_rate": 3.7479,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "LITE": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "LLY": {
+      "fee_rate": 0.2645,
+      "rebate_rate": 3.8655,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "LMT": {
+      "fee_rate": 0.3693,
+      "rebate_rate": 3.7607,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "LNT": {
+      "fee_rate": 0.3887,
+      "rebate_rate": 3.7413,
+      "available": 600000,
+      "available_capped": false
+    },
+    "LOW": {
+      "fee_rate": 0.4023,
+      "rebate_rate": 3.7277,
+      "available": 4300000,
+      "available_capped": false
+    },
+    "LRCX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 9800000,
+      "available_capped": false
+    },
+    "LULU": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "LUV": {
+      "fee_rate": 0.3072,
+      "rebate_rate": 3.8228,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "LVS": {
+      "fee_rate": 0.2657,
+      "rebate_rate": 3.8643,
+      "available": 4400000,
+      "available_capped": false
+    },
+    "LYB": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3900000,
+      "available_capped": false
+    },
+    "LYV": {
+      "fee_rate": 0.2886,
+      "rebate_rate": 3.8414,
+      "available": 400000,
+      "available_capped": false
+    },
+    "MA": {
+      "fee_rate": 0.3648,
+      "rebate_rate": 3.7652,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "MAA": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "MAR": {
+      "fee_rate": 0.4018,
+      "rebate_rate": 3.7282,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "MAS": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "MCD": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 5800000,
+      "available_capped": false
+    },
+    "MCHP": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 5700000,
+      "available_capped": false
+    },
+    "MCK": {
+      "fee_rate": 0.3399,
+      "rebate_rate": 3.7901,
+      "available": 700000,
+      "available_capped": false
+    },
+    "MCO": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "MDLZ": {
+      "fee_rate": 0.253,
+      "rebate_rate": 3.877,
+      "available": 8900000,
+      "available_capped": false
+    },
+    "MDT": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "MET": {
+      "fee_rate": 0.4188,
+      "rebate_rate": 3.7112,
+      "available": 6100000,
+      "available_capped": false
+    },
+    "META": {
+      "fee_rate": 0.2935,
+      "rebate_rate": 3.8365,
+      "available": 8800000,
+      "available_capped": false
+    },
+    "MGM": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 800000,
+      "available_capped": false
+    },
+    "MKC": {
+      "fee_rate": 0.4118,
+      "rebate_rate": 3.7182,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "MLM": {
+      "fee_rate": 0.2897,
+      "rebate_rate": 3.8403,
+      "available": 350000,
+      "available_capped": false
+    },
+    "MMM": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3900000,
+      "available_capped": false
+    },
+    "MNST": {
+      "fee_rate": 0.3449,
+      "rebate_rate": 3.7851,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "MO": {
+      "fee_rate": 0.3971,
+      "rebate_rate": 3.7329,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "MOS": {
+      "fee_rate": 0.2958,
+      "rebate_rate": 3.8342,
+      "available": 7600000,
+      "available_capped": false
+    },
+    "MPC": {
+      "fee_rate": 0.2829,
+      "rebate_rate": 3.8471,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "MPWR": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 500000,
+      "available_capped": false
+    },
+    "MRK": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 6900000,
+      "available_capped": false
+    },
+    "MRNA": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "MRSH": {
+      "fee_rate": 0.2716,
+      "rebate_rate": 3.8584,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "MRVL": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "MS": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "MSCI": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 900000,
+      "available_capped": false
+    },
+    "MSFT": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "MSI": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 950000,
+      "available_capped": false
+    },
+    "MTB": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1200000,
+      "available_capped": false
+    },
+    "MTD": {
+      "fee_rate": 0.3886,
+      "rebate_rate": 3.7414,
+      "available": 200000,
+      "available_capped": false
+    },
+    "MU": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "NCLH": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "NDAQ": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 6800000,
+      "available_capped": false
+    },
+    "NDSN": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "NEE": {
+      "fee_rate": 0.2535,
+      "rebate_rate": 3.8765,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "NEM": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "NFLX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "NI": {
+      "fee_rate": 0.4123,
+      "rebate_rate": 3.7177,
+      "available": 5200000,
+      "available_capped": false
+    },
+    "NKE": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "NOC": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "NOW": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "NRG": {
+      "fee_rate": 0.2791,
+      "rebate_rate": 3.8509,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "NSC": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 3600000,
+      "available_capped": false
+    },
+    "NTAP": {
+      "fee_rate": 0.4126,
+      "rebate_rate": 3.7174,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "NTRS": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "NUE": {
+      "fee_rate": 0.3276,
+      "rebate_rate": 3.8024,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "NVDA": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "NVR": {
+      "fee_rate": 0.2699,
+      "rebate_rate": 3.8601,
+      "available": 35000,
+      "available_capped": false
+    },
+    "NWS": {
+      "fee_rate": 0.4057,
+      "rebate_rate": 3.7243,
+      "available": 850000,
+      "available_capped": false
+    },
+    "NWSA": {
+      "fee_rate": 0.4088,
+      "rebate_rate": 3.7212,
+      "available": 9300000,
+      "available_capped": false
+    },
+    "NXPI": {
+      "fee_rate": 0.4407,
+      "rebate_rate": 3.6893,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "O": {
+      "fee_rate": 0.351,
+      "rebate_rate": 3.779,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "ODFL": {
+      "fee_rate": 0.4121,
+      "rebate_rate": 3.7179,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "OKE": {
+      "fee_rate": 0.4071,
+      "rebate_rate": 3.7229,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "OKTA": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "OMC": {
+      "fee_rate": 0.287,
+      "rebate_rate": 3.843,
+      "available": 700000,
+      "available_capped": false
+    },
+    "ON": {
+      "fee_rate": 0.337,
+      "rebate_rate": 3.793,
+      "available": 4000000,
+      "available_capped": false
+    },
+    "ORCL": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "ORLY": {
+      "fee_rate": 0.2816,
+      "rebate_rate": 3.8484,
+      "available": 8500000,
+      "available_capped": false
+    },
+    "OTIS": {
+      "fee_rate": 0.3081,
+      "rebate_rate": 3.8219,
+      "available": 3100000,
+      "available_capped": false
+    },
+    "OXY": {
+      "fee_rate": 0.329,
+      "rebate_rate": 3.801,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "P": {
+      "fee_rate": 0.288,
+      "rebate_rate": 3.842,
+      "available": 5100000,
+      "available_capped": false
+    },
+    "PANW": {
+      "fee_rate": 0.2753,
+      "rebate_rate": 3.8547,
+      "available": 3000000,
+      "available_capped": false
+    },
+    "PAYX": {
+      "fee_rate": 0.4108,
+      "rebate_rate": 3.7192,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "PCAR": {
+      "fee_rate": 0.329,
+      "rebate_rate": 3.801,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "PCG": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "PEG": {
+      "fee_rate": 0.3132,
+      "rebate_rate": 3.8168,
+      "available": 5600000,
+      "available_capped": false
+    },
+    "PEP": {
+      "fee_rate": 0.3289,
+      "rebate_rate": 3.8011,
+      "available": 9300000,
+      "available_capped": false
+    },
+    "PFE": {
+      "fee_rate": 0.2501,
+      "rebate_rate": 3.8799,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "PFG": {
+      "fee_rate": 0.4095,
+      "rebate_rate": 3.7205,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "PG": {
+      "fee_rate": 0.4051,
+      "rebate_rate": 3.7249,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "PGR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2900000,
+      "available_capped": false
+    },
+    "PH": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 800000,
+      "available_capped": false
+    },
+    "PHM": {
+      "fee_rate": 0.3042,
+      "rebate_rate": 3.8258,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "PKG": {
+      "fee_rate": 0.2977,
+      "rebate_rate": 3.8323,
+      "available": 750000,
+      "available_capped": false
+    },
+    "PLD": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 4400000,
+      "available_capped": false
+    },
+    "PLTR": {
+      "fee_rate": 0.3195,
+      "rebate_rate": 3.8105,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "PM": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "PNC": {
+      "fee_rate": 0.2958,
+      "rebate_rate": 3.8342,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "PNR": {
+      "fee_rate": 0.2757,
+      "rebate_rate": 3.8543,
+      "available": 4500000,
+      "available_capped": false
+    },
+    "PNW": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 800000,
+      "available_capped": false
+    },
+    "PODD": {
+      "fee_rate": 0.2584,
+      "rebate_rate": 3.8716,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "PPG": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "PPL": {
+      "fee_rate": 0.4082,
+      "rebate_rate": 3.7218,
+      "available": 6800000,
+      "available_capped": false
+    },
+    "PRU": {
+      "fee_rate": 0.2514,
+      "rebate_rate": 3.8786,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "PSA": {
+      "fee_rate": 0.3309,
+      "rebate_rate": 3.7991,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "PSX": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 4900000,
+      "available_capped": false
+    },
+    "PTC": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "PWR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "PYPL": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "Q": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2900000,
+      "available_capped": false
+    },
+    "QCOM": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 8300000,
+      "available_capped": false
+    },
+    "RCL": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "RDDT": {
+      "fee_rate": 0.4134,
+      "rebate_rate": 3.7166,
+      "available": 4100000,
+      "available_capped": false
+    },
+    "REG": {
+      "fee_rate": 0.3417,
+      "rebate_rate": 3.7883,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "REGN": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 900000,
+      "available_capped": false
+    },
+    "RF": {
+      "fee_rate": 0.3689,
+      "rebate_rate": 3.7611,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "RJF": {
+      "fee_rate": 0.26,
+      "rebate_rate": 3.87,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "RKT": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 900000,
+      "available_capped": false
+    },
+    "RL": {
+      "fee_rate": 0.29,
+      "rebate_rate": 3.84,
+      "available": 400000,
+      "available_capped": false
+    },
+    "RMD": {
+      "fee_rate": 0.4035,
+      "rebate_rate": 3.7265,
+      "available": 800000,
+      "available_capped": false
+    },
+    "ROK": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 900000,
+      "available_capped": false
+    },
+    "ROL": {
+      "fee_rate": 0.2688,
+      "rebate_rate": 3.8612,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "ROP": {
+      "fee_rate": 0.3885,
+      "rebate_rate": 3.7415,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "ROST": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 3000000,
+      "available_capped": false
+    },
+    "RSG": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "RTX": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 6600000,
+      "available_capped": false
+    },
+    "RVTY": {
+      "fee_rate": 0.2573,
+      "rebate_rate": 3.8727,
+      "available": 450000,
+      "available_capped": false
+    },
+    "SBAC": {
+      "fee_rate": 0.4151,
+      "rebate_rate": 3.7149,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "SBUX": {
+      "fee_rate": 0.4297,
+      "rebate_rate": 3.7003,
+      "available": 5200000,
+      "available_capped": false
+    },
+    "SCHW": {
+      "fee_rate": 0.313,
+      "rebate_rate": 3.817,
+      "available": 7300000,
+      "available_capped": false
+    },
+    "SHW": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "SJM": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "SKYD": {
+      "fee_rate": 2.9255,
+      "rebate_rate": 1.2045,
+      "available": 55000,
+      "available_capped": false
+    },
+    "SLB": {
+      "fee_rate": 0.354,
+      "rebate_rate": 3.776,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "SMCI": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "SN": {
+      "fee_rate": 0.2918,
+      "rebate_rate": 3.8382,
+      "available": 600000,
+      "available_capped": false
+    },
+    "SNA": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 400000,
+      "available_capped": false
+    },
+    "SNDK": {
+      "fee_rate": 0.4132,
+      "rebate_rate": 3.7168,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "SNPS": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "SO": {
+      "fee_rate": 0.3107,
+      "rebate_rate": 3.8193,
+      "available": 4800000,
+      "available_capped": false
+    },
+    "SOLV": {
+      "fee_rate": 0.2711,
+      "rebate_rate": 3.8589,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "SPG": {
+      "fee_rate": 0.2986,
+      "rebate_rate": 3.8314,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "SPGI": {
+      "fee_rate": 0.4288,
+      "rebate_rate": 3.7012,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "SRE": {
+      "fee_rate": 0.3265,
+      "rebate_rate": 3.8035,
+      "available": 4600000,
+      "available_capped": false
+    },
+    "STE": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "STLD": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "STT": {
+      "fee_rate": 0.3132,
+      "rebate_rate": 3.8168,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "STX": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "STZ": {
+      "fee_rate": 0.2543,
+      "rebate_rate": 3.8757,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "SW": {
+      "fee_rate": 0.2794,
+      "rebate_rate": 3.8506,
+      "available": 4000000,
+      "available_capped": false
+    },
+    "SWK": {
+      "fee_rate": 0.2701,
+      "rebate_rate": 3.8599,
+      "available": 3400000,
+      "available_capped": false
+    },
+    "SWKS": {
+      "fee_rate": 0.3994,
+      "rebate_rate": 3.7306,
+      "available": 550000,
+      "available_capped": false
+    },
+    "SYF": {
+      "fee_rate": 0.3229,
+      "rebate_rate": 3.8071,
+      "available": 3800000,
+      "available_capped": false
+    },
+    "SYK": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "SYY": {
+      "fee_rate": 0.388,
+      "rebate_rate": 3.742,
+      "available": 8600000,
+      "available_capped": false
+    },
+    "T": {
+      "fee_rate": 0.282,
+      "rebate_rate": 3.848,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "TDG": {
+      "fee_rate": 0.4117,
+      "rebate_rate": 3.7183,
+      "available": 400000,
+      "available_capped": false
+    },
+    "TDY": {
+      "fee_rate": 0.2842,
+      "rebate_rate": 3.8458,
+      "available": 500000,
+      "available_capped": false
+    },
+    "TEL": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3300000,
+      "available_capped": false
+    },
+    "TER": {
+      "fee_rate": 0.411,
+      "rebate_rate": 3.719,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "TFC": {
+      "fee_rate": 0.4083,
+      "rebate_rate": 3.7217,
+      "available": 9700000,
+      "available_capped": false
+    },
+    "TGT": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3700000,
+      "available_capped": false
+    },
+    "TJX": {
+      "fee_rate": 0.2732,
+      "rebate_rate": 3.8568,
+      "available": 6600000,
+      "available_capped": false
+    },
+    "TKO": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 250000,
+      "available_capped": false
+    },
+    "TMO": {
+      "fee_rate": 0.3041,
+      "rebate_rate": 3.8259,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "TMUS": {
+      "fee_rate": 0.2811,
+      "rebate_rate": 3.8489,
+      "available": 5500000,
+      "available_capped": false
+    },
+    "TPL": {
+      "fee_rate": 0.3196,
+      "rebate_rate": 3.8104,
+      "available": 300000,
+      "available_capped": false
+    },
+    "TPR": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "TRGP": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 1400000,
+      "available_capped": false
+    },
+    "TRMB": {
+      "fee_rate": 0.2662,
+      "rebate_rate": 3.8638,
+      "available": 2000000,
+      "available_capped": false
+    },
+    "TROW": {
+      "fee_rate": 0.2729,
+      "rebate_rate": 3.8571,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "TRV": {
+      "fee_rate": 0.4179,
+      "rebate_rate": 3.7121,
+      "available": 1300000,
+      "available_capped": false
+    },
+    "TSCO": {
+      "fee_rate": 0.2601,
+      "rebate_rate": 3.8699,
+      "available": 2600000,
+      "available_capped": false
+    },
+    "TSLA": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "TSN": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3700000,
+      "available_capped": false
+    },
+    "TT": {
+      "fee_rate": 0.3663,
+      "rebate_rate": 3.7637,
+      "available": 1200000,
+      "available_capped": false
+    },
+    "TTWO": {
+      "fee_rate": 0.4229,
+      "rebate_rate": 3.7071,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "TWLO": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 1600000,
+      "available_capped": false
+    },
+    "TXN": {
+      "fee_rate": 0.312,
+      "rebate_rate": 3.818,
+      "available": 3900000,
+      "available_capped": false
+    },
+    "TXT": {
+      "fee_rate": 0.3477,
+      "rebate_rate": 3.7823,
+      "available": 750000,
+      "available_capped": false
+    },
+    "TYL": {
+      "fee_rate": 0.4132,
+      "rebate_rate": 3.7168,
+      "available": 200000,
+      "available_capped": false
+    },
+    "UAL": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 5200000,
+      "available_capped": false
+    },
+    "UBER": {
+      "fee_rate": 0.4293,
+      "rebate_rate": 3.7007,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "UDR": {
+      "fee_rate": 0.2799,
+      "rebate_rate": 3.8501,
+      "available": 3700000,
+      "available_capped": false
+    },
+    "UHS": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "ULTA": {
+      "fee_rate": 0.2754,
+      "rebate_rate": 3.8546,
+      "available": 600000,
+      "available_capped": false
+    },
+    "UNH": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 5400000,
+      "available_capped": false
+    },
+    "UNP": {
+      "fee_rate": 0.3725,
+      "rebate_rate": 3.7575,
+      "available": 1800000,
+      "available_capped": false
+    },
+    "UPS": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 6500000,
+      "available_capped": false
+    },
+    "URI": {
+      "fee_rate": 0.3259,
+      "rebate_rate": 3.8041,
+      "available": 450000,
+      "available_capped": false
+    },
+    "USB": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "V": {
+      "fee_rate": 0.2951,
+      "rebate_rate": 3.8349,
+      "available": 4700000,
+      "available_capped": false
+    },
+    "VEEV": {
+      "fee_rate": 0.2942,
+      "rebate_rate": 3.8358,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "VICI": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "VLO": {
+      "fee_rate": 0.2781,
+      "rebate_rate": 3.8519,
+      "available": 2400000,
+      "available_capped": false
+    },
+    "VLTO": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 3800000,
+      "available_capped": false
+    },
+    "VMC": {
+      "fee_rate": 0.269,
+      "rebate_rate": 3.861,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "VMRK": {
+      "fee_rate": 0.419,
+      "rebate_rate": 3.7111,
+      "available": 6400000,
+      "available_capped": false
+    },
+    "VRSK": {
+      "fee_rate": 0.4122,
+      "rebate_rate": 3.7178,
+      "available": 1200000,
+      "available_capped": false
+    },
+    "VRSN": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 2200000,
+      "available_capped": false
+    },
+    "VRT": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 5900000,
+      "available_capped": false
+    },
+    "VRTX": {
+      "fee_rate": 0.3269,
+      "rebate_rate": 3.8031,
+      "available": 1100000,
+      "available_capped": false
+    },
+    "VST": {
+      "fee_rate": 0.3971,
+      "rebate_rate": 3.7329,
+      "available": 3900000,
+      "available_capped": false
+    },
+    "VTR": {
+      "fee_rate": 0.4133,
+      "rebate_rate": 3.7167,
+      "available": 4700000,
+      "available_capped": false
+    },
+    "VTRS": {
+      "fee_rate": 0.3379,
+      "rebate_rate": 3.7921,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "VZ": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "WAB": {
+      "fee_rate": 0.4169,
+      "rebate_rate": 3.7131,
+      "available": 1500000,
+      "available_capped": false
+    },
+    "WAT": {
+      "fee_rate": 0.4298,
+      "rebate_rate": 3.7002,
+      "available": 800000,
+      "available_capped": false
+    },
+    "WDAY": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 1700000,
+      "available_capped": false
+    },
+    "WDC": {
+      "fee_rate": 0.3531,
+      "rebate_rate": 3.7769,
+      "available": 5400000,
+      "available_capped": false
+    },
+    "WEC": {
+      "fee_rate": 0.4185,
+      "rebate_rate": 3.7115,
+      "available": 950000,
+      "available_capped": false
+    },
+    "WELL": {
+      "fee_rate": 0.282,
+      "rebate_rate": 3.848,
+      "available": 2500000,
+      "available_capped": false
+    },
+    "WFC": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "WM": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 2300000,
+      "available_capped": false
+    },
+    "WMB": {
+      "fee_rate": 0.3253,
+      "rebate_rate": 3.8047,
+      "available": 7100000,
+      "available_capped": false
+    },
+    "WMT": {
+      "fee_rate": 0.3521,
+      "rebate_rate": 3.7779,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "WRB": {
+      "fee_rate": 0.4636,
+      "rebate_rate": 3.6664,
+      "available": 3500000,
+      "available_capped": false
+    },
+    "WSM": {
+      "fee_rate": 0.2837,
+      "rebate_rate": 3.8463,
+      "available": 950000,
+      "available_capped": false
+    },
+    "WST": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 1200000,
+      "available_capped": false
+    },
+    "WTW": {
+      "fee_rate": 0.2847,
+      "rebate_rate": 3.8453,
+      "available": 1000000,
+      "available_capped": false
+    },
+    "WY": {
+      "fee_rate": 0.2782,
+      "rebate_rate": 3.8518,
+      "available": 9200000,
+      "available_capped": false
+    },
+    "WYNN": {
+      "fee_rate": 0.4135,
+      "rebate_rate": 3.7165,
+      "available": 350000,
+      "available_capped": false
+    },
+    "XEL": {
+      "fee_rate": 0.2985,
+      "rebate_rate": 3.8315,
+      "available": 4900000,
+      "available_capped": false
+    },
+    "XOM": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 10000000,
+      "available_capped": true
+    },
+    "XYL": {
+      "fee_rate": 0.25,
+      "rebate_rate": 3.88,
+      "available": 3200000,
+      "available_capped": false
+    },
+    "XYZ": {
+      "fee_rate": 0.2578,
+      "rebate_rate": 3.8722,
+      "available": 9400000,
+      "available_capped": false
+    },
+    "YUM": {
+      "fee_rate": 0.306,
+      "rebate_rate": 3.824,
+      "available": 1200000,
+      "available_capped": false
+    },
+    "ZBH": {
+      "fee_rate": 0.3164,
+      "rebate_rate": 3.8136,
+      "available": 1900000,
+      "available_capped": false
+    },
+    "ZBRA": {
+      "fee_rate": 0.4081,
+      "rebate_rate": 3.7219,
+      "available": 450000,
+      "available_capped": false
+    },
+    "ZTS": {
+      "fee_rate": 0.2773,
+      "rebate_rate": 3.8527,
+      "available": 5900000,
+      "available_capped": false
+    }
+  }
+}
