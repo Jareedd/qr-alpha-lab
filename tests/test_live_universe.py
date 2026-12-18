@@ -315,3 +315,98 @@ def test_already_recorded_session_is_a_no_op(tmp_path, monkeypatch):
     assert sorted(os.listdir(tmp_path)) == [
         "predictions_2026-12-08.csv", "weights_2026-12-08.csv"
     ]
+
+
+# --- Empty session row: retry the download once, then hold with counts ---
+# Dec 15 and Dec 17, 2026: Yahoo returned 647/825 symbols but the session
+# row had nothing scoreable, and the cycle died with "only 0 tradable names".
+
+
+class _StopAfterCheck(Exception):
+    pass
+
+
+def _patch_cycle(monkeypatch, panels, session=dt.date(2026, 12, 17)):
+    from quantlab import data as qdata
+    from quantlab import universe as univ
+
+    calls = []
+    current = pd.DataFrame({"Symbol": [f"N{i:02d}" for i in range(60)]})
+
+    def fake_load(*args, refresh=False, **kwargs):
+        calls.append(refresh)
+        return panels[len(calls) - 1].copy()
+
+    monkeypatch.setattr(live, "ny_session_date", lambda now=None: session)
+    monkeypatch.setattr(univ, "fetch_sp500_tables", lambda cache_dir=None: (current, None))
+    monkeypatch.setattr(univ, "build_membership_intervals", lambda *a, **k: None)
+    monkeypatch.setattr(univ, "all_members_in_window", lambda intervals: list(current["Symbol"]))
+    monkeypatch.setattr(
+        univ, "membership_mask",
+        lambda idx, cols, intervals: pd.DataFrame(True, index=idx, columns=cols),
+    )
+    monkeypatch.setattr(univ, "sector_map", lambda cur, tickers: {})
+    monkeypatch.setattr(live, "live_min_symbols", lambda n: 1)
+    monkeypatch.setattr(qdata, "load_prices", fake_load)
+    monkeypatch.setattr(live.time, "sleep", lambda s: None)
+
+    def stop(*a, **k):
+        raise _StopAfterCheck
+
+    monkeypatch.setattr(live, "live_target_weights", stop)
+    return calls
+
+
+def _session_panel(empty_row: bool, session=dt.date(2026, 12, 17)) -> pd.DataFrame:
+    idx = pd.bdate_range(end=pd.Timestamp(session), periods=30)
+    px = pd.DataFrame(100.0, index=idx, columns=[f"N{i:02d}" for i in range(60)])
+    if empty_row:
+        px.iloc[-1] = np.nan
+    return px
+
+
+def test_empty_session_row_twice_holds_with_counts(tmp_path, monkeypatch):
+    calls = _patch_cycle(monkeypatch, [_session_panel(True), _session_panel(True)])
+    with pytest.raises(live.LiveCycleHeld, match="0 member closes"):
+        live.run_daily(out_dir=str(tmp_path), submit=False)
+    assert calls == [False, True]  # second download bypasses the cache
+    hold = json.loads((tmp_path / "session_hold_2026-12-17.json").read_text())
+    assert hold["session_row"] == {
+        "row_date": "2026-12-17", "n_closes": 0, "n_members": 60, "n_member_closes": 0,
+    }
+    assert hold["predictions_logged"] is False and hold["orders_sent"] is False
+    assert not any(f.startswith(("predictions_", "weights_")) for f in os.listdir(tmp_path))
+
+
+def test_empty_session_row_recovers_on_second_download(tmp_path, monkeypatch):
+    calls = _patch_cycle(monkeypatch, [_session_panel(True), _session_panel(False)])
+    with pytest.raises(_StopAfterCheck):  # reached scoring with the refreshed panel
+        live.run_daily(out_dir=str(tmp_path), submit=False)
+    assert calls == [False, True]
+    assert not (tmp_path / "session_hold_2026-12-17.json").exists()
+
+
+def test_full_session_row_downloads_once(tmp_path, monkeypatch):
+    calls = _patch_cycle(monkeypatch, [_session_panel(False)])
+    with pytest.raises(_StopAfterCheck):
+        live.run_daily(out_dir=str(tmp_path), submit=False)
+    assert calls == [False]
+
+
+def test_session_row_counts_respects_membership():
+    px = _session_panel(False)
+    mask = pd.DataFrame(True, index=px.index, columns=px.columns)
+    mask.iloc[-1, :55] = False
+    px.iloc[-1, 58:] = np.nan
+    assert live.session_row_counts(px, mask) == {
+        "row_date": "2026-12-17", "n_closes": 58, "n_members": 5, "n_member_closes": 3,
+    }
+
+
+def test_empty_row_retry_seconds_env(monkeypatch):
+    monkeypatch.delenv(live.EMPTY_ROW_RETRY_ENV, raising=False)
+    assert live.empty_row_retry_seconds() == live.EMPTY_ROW_RETRY_SECONDS
+    monkeypatch.setenv(live.EMPTY_ROW_RETRY_ENV, "0")
+    assert live.empty_row_retry_seconds() == 0.0
+    monkeypatch.setenv(live.EMPTY_ROW_RETRY_ENV, "junk")
+    assert live.empty_row_retry_seconds() == live.EMPTY_ROW_RETRY_SECONDS

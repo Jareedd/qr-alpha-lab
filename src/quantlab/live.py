@@ -35,6 +35,7 @@ import json
 import logging
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -93,6 +94,41 @@ class LiveCycleHeld(RuntimeError):
 # final print. Before this time the latest *completed* session is the
 # previous weekday.
 SESSION_CLOSE_READY = dt.time(16, 30)
+
+# live_target_weights' floor. A session row with fewer member closes than
+# this cannot be scored, so the cycle retries the download once and then holds.
+SESSION_ROW_MIN_NAMES = 50
+EMPTY_ROW_RETRY_ENV = "QR_EMPTY_ROW_RETRY_SECONDS"
+EMPTY_ROW_RETRY_SECONDS = 300.0
+
+
+def empty_row_retry_seconds() -> float:
+    """Pause before the second download (``QR_EMPTY_ROW_RETRY_SECONDS``)."""
+    raw = os.environ.get(EMPTY_ROW_RETRY_ENV, "").strip()
+    if not raw:
+        return EMPTY_ROW_RETRY_SECONDS
+    try:
+        value = float(raw)
+    except ValueError:
+        return EMPTY_ROW_RETRY_SECONDS
+    return max(0.0, value)
+
+
+def session_row_counts(prices: pd.DataFrame, member_mask: pd.DataFrame) -> dict:
+    """Closes, members and member closes on the panel's last (session) row."""
+    last = prices.index[-1]
+    has_close = prices.iloc[-1].notna()
+    members = (
+        member_mask.loc[last].reindex(prices.columns).fillna(False).astype(bool)
+        if last in member_mask.index
+        else pd.Series(False, index=prices.columns)
+    )
+    return {
+        "row_date": str(pd.Timestamp(last).date()),
+        "n_closes": int(has_close.sum()),
+        "n_members": int(members.sum()),
+        "n_member_closes": int((has_close & members).sum()),
+    }
 
 
 def ny_session_date(now: dt.datetime | None = None) -> dt.date:
@@ -853,62 +889,98 @@ def run_daily(
     # Floor vs today's index, not vs every historical member (many are
     # unpriceable). A download that thin is not a tradeable cross-section.
     min_symbols = live_min_symbols(len(current))
-    try:
-        prices = load_prices(
-            members,
-            start=LIVE_PRICE_START,
-            cache_dir=cache_dir,
-            min_coverage=0.0,
-            min_symbols=min_symbols,
-            min_last_bar=today_tag,
-        )
-    except DataUnavailableError as exc:
-        path = os.path.join(out_dir, f"download_hold_{today_tag}.json")
-        _write_json(path, {
-            "expected_session": today_tag,
-            "held": True,
-            "orders_sent": False,
-            "predictions_logged": False,
-            "min_symbols": min_symbols,
-            "reason": str(exc),
-        })
-        raise LiveCycleHeld(str(exc)) from exc
+    # Yahoo has twice served a panel whose session row was empty (Dec 15
+    # and Dec 17, 2026: 647/825 symbols returned, 0 names scoreable), so
+    # one cycle per night was lost to a vendor row that fills in later.
+    # Check the row before scoring, download once more after a pause, and
+    # if it is still empty, hold with the counts that say why.
+    retry_wait = empty_row_retry_seconds()
+    for attempt in (1, 2):
+        try:
+            prices = load_prices(
+                members,
+                start=LIVE_PRICE_START,
+                cache_dir=cache_dir,
+                min_coverage=0.0,
+                min_symbols=min_symbols,
+                min_last_bar=today_tag,
+                refresh=attempt > 1,
+            )
+        except DataUnavailableError as exc:
+            path = os.path.join(out_dir, f"download_hold_{today_tag}.json")
+            _write_json(path, {
+                "expected_session": today_tag,
+                "held": True,
+                "orders_sent": False,
+                "predictions_logged": False,
+                "min_symbols": min_symbols,
+                "reason": str(exc),
+            })
+            raise LiveCycleHeld(str(exc)) from exc
 
-    prices, n_future = clip_prices_to_session(prices, session)
-    if n_future:
-        logger.warning(
-            "dropped %d price bar(s) dated after the New York session %s; "
-            "the as-of row is that session, not the trailing bar",
-            n_future,
-            today_tag,
-        )
-    if prices.empty:
-        # Every bar was in the future. The session gate indexes the last
-        # row; an empty frame would be an IndexError instead of a hold.
+        prices, n_future = clip_prices_to_session(prices, session)
+        if n_future:
+            logger.warning(
+                "dropped %d price bar(s) dated after the New York session %s; "
+                "the as-of row is that session, not the trailing bar",
+                n_future,
+                today_tag,
+            )
+        if prices.empty:
+            # Every bar was in the future. The session gate indexes the last
+            # row; an empty frame would be an IndexError instead of a hold.
+            reason = (
+                f"every price bar is dated after the New York session {today_tag}. "
+                "Refusing to score a bar that is not this session."
+            )
+            _write_json(os.path.join(out_dir, f"session_hold_{today_tag}.json"), {
+                "expected_session": today_tag,
+                "held": True,
+                "orders_sent": False,
+                "predictions_logged": False,
+                "n_future_bars_dropped": n_future,
+                "reason": reason,
+            })
+            raise LiveCycleHeld(reason)
+
+        report = prices.attrs.get("download_report")
+        cache_path = getattr(report, "cache_path", "") if report is not None else ""
+        if cache_path:
+            # Explicit file for the revision monitor. The report used to write
+            # a second parquet into this same directory, and the monitor took
+            # whichever name sorted last.
+            revisions.write_live_panel_marker(cache_dir, cache_path)
+
+        apply_session_gate(out_dir, prices, session)
+        member_mask = univ.membership_mask(prices.index, prices.columns, intervals)
+        row_counts = session_row_counts(prices, member_mask)
+        if row_counts["n_member_closes"] >= SESSION_ROW_MIN_NAMES:
+            break
+        if attempt == 1:
+            logger.warning(
+                "session %s row has %d member closes (< %d); downloading again in %.0fs",
+                today_tag, row_counts["n_member_closes"], SESSION_ROW_MIN_NAMES, retry_wait,
+            )
+            time.sleep(retry_wait)
+            continue
         reason = (
-            f"every price bar is dated after the New York session {today_tag}. "
-            "Refusing to score a bar that is not this session."
+            f"the {today_tag} row has {row_counts['n_member_closes']} member closes "
+            f"({row_counts['n_closes']} closes, {row_counts['n_members']} members) "
+            f"after a second download; at least {SESSION_ROW_MIN_NAMES} are needed. "
+            "Refusing to score an empty session row."
         )
         _write_json(os.path.join(out_dir, f"session_hold_{today_tag}.json"), {
             "expected_session": today_tag,
             "held": True,
             "orders_sent": False,
             "predictions_logged": False,
-            "n_future_bars_dropped": n_future,
+            "session_row": row_counts,
+            "retry_wait_seconds": retry_wait,
+            "price_panel": price_panel_fingerprint(prices),
+            "download_report": _download_report_dict(prices),
             "reason": reason,
         })
         raise LiveCycleHeld(reason)
-
-    report = prices.attrs.get("download_report")
-    cache_path = getattr(report, "cache_path", "") if report is not None else ""
-    if cache_path:
-        # Explicit file for the revision monitor. The report used to write
-        # a second parquet into this same directory, and the monitor took
-        # whichever name sorted last.
-        revisions.write_live_panel_marker(cache_dir, cache_path)
-
-    apply_session_gate(out_dir, prices, session)
-    member_mask = univ.membership_mask(prices.index, prices.columns, intervals)
     sectors = univ.sector_map(current, list(prices.columns))
 
     target, predictions = live_target_weights(
