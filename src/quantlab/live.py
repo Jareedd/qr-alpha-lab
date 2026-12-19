@@ -115,7 +115,17 @@ def empty_row_retry_seconds() -> float:
 
 
 def session_row_counts(prices: pd.DataFrame, member_mask: pd.DataFrame) -> dict:
-    """Closes, members and member closes on the panel's last (session) row."""
+    """What the session (last) row can score, and why not when it can't.
+
+    ``n_scoreable`` is what ``live_target_weights`` will see: members whose
+    five features are all finite on the last row. A missing close is only
+    one way to get zero. A thin vendor row anywhere in the trailing year
+    does it too: ``vol_3m`` and ``pct_52w_high`` are rolling windows, so a
+    row where most names have no close turns those features NaN for every
+    such name for up to 252 sessions. ``thin_rows`` lists trailing-year
+    rows whose member-close count is under half the median, and
+    ``feature_finite`` says which feature emptied the row.
+    """
     last = prices.index[-1]
     has_close = prices.iloc[-1].notna()
     members = (
@@ -123,11 +133,32 @@ def session_row_counts(prices: pd.DataFrame, member_mask: pd.DataFrame) -> dict:
         if last in member_mask.index
         else pd.Series(False, index=prices.columns)
     )
+    feats = features.build_features(prices, member_mask=member_mask)
+    finite = {
+        name: f.loc[last].reindex(prices.columns).notna() & members
+        for name, f in feats.items()
+    }
+    scoreable = members.copy()
+    for ok in finite.values():
+        scoreable &= ok
+
+    window = prices.iloc[-(features.TRADING_DAYS + 1):]
+    mask = member_mask.reindex(index=window.index, columns=window.columns)
+    per_row = (window.notna() & mask.fillna(False).astype(bool)).sum(axis=1)
+    median = float(per_row.median()) if len(per_row) else 0.0
+    thin = per_row[per_row < 0.5 * median]
     return {
         "row_date": str(pd.Timestamp(last).date()),
         "n_closes": int(has_close.sum()),
         "n_members": int(members.sum()),
         "n_member_closes": int((has_close & members).sum()),
+        "n_scoreable": int(scoreable.sum()),
+        "feature_finite": {name: int(ok.sum()) for name, ok in finite.items()},
+        "trailing_member_closes_median": median,
+        "thin_rows": {str(pd.Timestamp(d).date()): int(n) for d, n in thin.items()},
+        "last_rows": {
+            str(pd.Timestamp(d).date()): int(n) for d, n in per_row.iloc[-5:].items()
+        },
     }
 
 
@@ -954,20 +985,24 @@ def run_daily(
         apply_session_gate(out_dir, prices, session)
         member_mask = univ.membership_mask(prices.index, prices.columns, intervals)
         row_counts = session_row_counts(prices, member_mask)
-        if row_counts["n_member_closes"] >= SESSION_ROW_MIN_NAMES:
+        if row_counts["n_scoreable"] >= SESSION_ROW_MIN_NAMES:
             break
         if attempt == 1:
             logger.warning(
-                "session %s row has %d member closes (< %d); downloading again in %.0fs",
-                today_tag, row_counts["n_member_closes"], SESSION_ROW_MIN_NAMES, retry_wait,
+                "session %s row scores %d names (< %d; %d member closes, thin rows %s); "
+                "downloading again in %.0fs",
+                today_tag, row_counts["n_scoreable"], SESSION_ROW_MIN_NAMES,
+                row_counts["n_member_closes"], row_counts["thin_rows"], retry_wait,
             )
             time.sleep(retry_wait)
             continue
         reason = (
-            f"the {today_tag} row has {row_counts['n_member_closes']} member closes "
-            f"({row_counts['n_closes']} closes, {row_counts['n_members']} members) "
-            f"after a second download; at least {SESSION_ROW_MIN_NAMES} are needed. "
-            "Refusing to score an empty session row."
+            f"the {today_tag} row scores {row_counts['n_scoreable']} names "
+            f"({row_counts['n_member_closes']} member closes, {row_counts['n_closes']} "
+            f"closes, {row_counts['n_members']} members, "
+            f"{len(row_counts['thin_rows'])} thin trailing rows) after a second "
+            f"download; at least {SESSION_ROW_MIN_NAMES} are needed. "
+            "Refusing to score an empty cross-section."
         )
         _write_json(os.path.join(out_dir, f"session_hold_{today_tag}.json"), {
             "expected_session": today_tag,
