@@ -100,6 +100,11 @@ SESSION_CLOSE_READY = dt.time(16, 30)
 SESSION_ROW_MIN_NAMES = 50
 EMPTY_ROW_RETRY_ENV = "QR_EMPTY_ROW_RETRY_SECONDS"
 EMPTY_ROW_RETRY_SECONDS = 300.0
+# A session row with fewer member closes than this share of the previous
+# row's is partial: some download chunks came back without the session bar
+# (2026-12-23: 73 members, ABNB through GOOG, had no close; the universe
+# gate held the cycle). Worth one more download before the gate decides.
+PARTIAL_ROW_FRAC = 0.95
 
 
 def empty_row_retry_seconds() -> float:
@@ -147,8 +152,17 @@ def session_row_counts(prices: pd.DataFrame, member_mask: pd.DataFrame) -> dict:
     per_row = (window.notna() & mask.fillna(False).astype(bool)).sum(axis=1)
     median = float(per_row.median()) if len(per_row) else 0.0
     thin = per_row[per_row < 0.5 * median]
+    if len(prices.index) > 1 and prices.index[-2] in member_mask.index:
+        prev = prices.index[-2]
+        prev_members = (
+            member_mask.loc[prev].reindex(prices.columns).fillna(False).astype(bool)
+        )
+        n_prev = int((prices.iloc[-2].notna() & prev_members).sum())
+    else:
+        n_prev = 0
     return {
         "row_date": str(pd.Timestamp(last).date()),
+        "n_member_closes_prev_row": n_prev,
         "n_closes": int(has_close.sum()),
         "n_members": int(members.sum()),
         "n_member_closes": int((has_close & members).sum()),
@@ -985,17 +999,33 @@ def run_daily(
         apply_session_gate(out_dir, prices, session)
         member_mask = univ.membership_mask(prices.index, prices.columns, intervals)
         row_counts = session_row_counts(prices, member_mask)
-        if row_counts["n_scoreable"] >= SESSION_ROW_MIN_NAMES:
+        empty = row_counts["n_scoreable"] < SESSION_ROW_MIN_NAMES
+        partial = (
+            row_counts["n_member_closes"]
+            < PARTIAL_ROW_FRAC * row_counts["n_member_closes_prev_row"]
+        )
+        if not empty and not partial:
             break
         if attempt == 1:
             logger.warning(
-                "session %s row scores %d names (< %d; %d member closes, thin rows %s); "
-                "downloading again in %.0fs",
-                today_tag, row_counts["n_scoreable"], SESSION_ROW_MIN_NAMES,
-                row_counts["n_member_closes"], row_counts["thin_rows"], retry_wait,
+                "session %s row scores %d names with %d member closes (previous row "
+                "%d; thin rows %s); downloading again in %.0fs",
+                today_tag, row_counts["n_scoreable"], row_counts["n_member_closes"],
+                row_counts["n_member_closes_prev_row"], row_counts["thin_rows"],
+                retry_wait,
             )
             time.sleep(retry_wait)
             continue
+        if not empty:
+            # Still partial after the second download: score it and let the
+            # universe gate hold the cycle with its per-name list.
+            logger.warning(
+                "session %s row still partial after a second download "
+                "(%d member closes vs %d on the previous row)",
+                today_tag, row_counts["n_member_closes"],
+                row_counts["n_member_closes_prev_row"],
+            )
+            break
         reason = (
             f"the {today_tag} row scores {row_counts['n_scoreable']} names "
             f"({row_counts['n_member_closes']} member closes, {row_counts['n_closes']} "

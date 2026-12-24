@@ -423,6 +423,26 @@ def test_thin_trailing_row_empties_a_full_session_row(tmp_path, monkeypatch):
     assert row["thin_rows"] == {thin_date: 2}
 
 
+def test_partial_session_row_downloads_again(tmp_path, monkeypatch):
+    partial = _session_panel(False)
+    partial.iloc[-1, :10] = np.nan  # 50 of 60 closes: a chunk missed the session bar
+    calls = _patch_cycle(monkeypatch, [partial, _session_panel(False)])
+    with pytest.raises(_StopAfterCheck):  # full row on the retry reaches scoring
+        live.run_daily(out_dir=str(tmp_path), submit=False)
+    assert calls == [False, True]
+    assert not (tmp_path / "session_hold_2026-12-17.json").exists()
+
+
+def test_partial_session_row_twice_goes_on_to_the_universe_gate(tmp_path, monkeypatch):
+    partial = _session_panel(False)
+    partial.iloc[-1, :10] = np.nan
+    calls = _patch_cycle(monkeypatch, [partial, partial])
+    with pytest.raises(_StopAfterCheck):  # 50 scoreable: no empty-row hold
+        live.run_daily(out_dir=str(tmp_path), submit=False)
+    assert calls == [False, True]
+    assert not (tmp_path / "session_hold_2026-12-17.json").exists()
+
+
 def test_session_row_counts_respects_membership():
     px = _session_panel(False)
     mask = pd.DataFrame(True, index=px.index, columns=px.columns)
@@ -430,6 +450,7 @@ def test_session_row_counts_respects_membership():
     px.iloc[-1, 58:] = np.nan
     row = live.session_row_counts(px, mask)
     assert (row["n_closes"], row["n_members"], row["n_member_closes"]) == (58, 5, 3)
+    assert row["n_member_closes_prev_row"] == 60
     assert row["n_scoreable"] == 3
     assert row["thin_rows"] == {"2026-12-17": 3}  # the session row itself is thin
 
