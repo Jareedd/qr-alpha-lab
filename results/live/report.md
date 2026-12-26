@@ -1,4 +1,4 @@
-# Live paper-trading monitor — as of 2026-12-25
+# Live paper-trading monitor — as of 2026-12-26
 
 ## Cycle continuity
 - cycles logged: **79** (2026-06-10 → latest 2026-12-24)
