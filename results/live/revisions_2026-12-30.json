@@ -1,0 +1,88 @@
+{
+  "compared_to": "2026-12-29",
+  "gap_calendar_days": 1,
+  "gap_weekdays": 1,
+  "is_consecutive_cycle": true,
+  "prior_bar": "2026-12-29",
+  "today_bar": "2026-12-30",
+  "gap_weekdays_bars": 1,
+  "comparison_file": "prices_6c13882db4_2018-01-01_latest_0.0.parquet",
+  "comparison_selection": "explicit",
+  "n_shared_dates": 2260,
+  "n_shared_tickers": 650,
+  "n_cells_compared": 1368393,
+  "n_price_cells_changed": 5235,
+  "frac_price_cells_changed": 0.0038256553490115777,
+  "max_abs_rel_price_change": 0.01079764749126999,
+  "n_return_cells_compared": 1367743,
+  "n_return_cells_changed": 3,
+  "frac_return_cells_changed": 2.1933945192920016e-06,
+  "max_abs_return_change": 0.00018893264693820022,
+  "n_tickers_affected": 10,
+  "n_price_cells_noise_band": 707553,
+  "n_return_cells_noise_band": 836422,
+  "n_cells_appeared": 1,
+  "n_cells_vanished": 0,
+  "top_affected_tickers": [
+    {
+      "ticker": "BEN",
+      "n_price_cells": 2260,
+      "max_abs_rel_change": 0.01079764749126999,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "ZBH",
+      "n_price_cells": 2260,
+      "max_abs_rel_change": 0.002279030614704469,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "PCS",
+      "n_price_cells": 355,
+      "max_abs_rel_change": 0.004023889272290693,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "PCL",
+      "n_price_cells": 353,
+      "max_abs_rel_change": 0.005145132340705905,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "O",
+      "n_price_cells": 2,
+      "max_abs_rel_change": 1.1050057787675982e-06,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "AYI",
+      "n_price_cells": 1,
+      "max_abs_rel_change": 1.1313430444692685e-06,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "CSRA",
+      "n_price_cells": 1,
+      "max_abs_rel_change": 3.318960149978345e-05,
+      "n_return_cells": 1
+    },
+    {
+      "ticker": "FII",
+      "n_price_cells": 1,
+      "max_abs_rel_change": 0.00019092305072576643,
+      "n_return_cells": 1
+    },
+    {
+      "ticker": "PM",
+      "n_price_cells": 1,
+      "max_abs_rel_change": 1.0407452413208063e-06,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "SPLS",
+      "n_price_cells": 1,
+      "max_abs_rel_change": 3.7982000544722894e-06,
+      "n_return_cells": 1
+    }
+  ]
+}
