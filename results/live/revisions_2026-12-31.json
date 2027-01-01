@@ -1,0 +1,88 @@
+{
+  "compared_to": "2026-12-30",
+  "gap_calendar_days": 1,
+  "gap_weekdays": 1,
+  "is_consecutive_cycle": true,
+  "prior_bar": "2026-12-30",
+  "today_bar": "2026-12-31",
+  "gap_weekdays_bars": 1,
+  "comparison_file": "prices_6c13882db4_2018-01-01_latest_0.0.parquet",
+  "comparison_selection": "explicit",
+  "n_shared_dates": 2261,
+  "n_shared_tickers": 650,
+  "n_cells_compared": 1369031,
+  "n_price_cells_changed": 44330,
+  "frac_price_cells_changed": 0.03238056698496966,
+  "max_abs_rel_price_change": 0.018045804906475338,
+  "n_return_cells_compared": 1368381,
+  "n_return_cells_changed": 3,
+  "frac_return_cells_changed": 2.192371861345634e-06,
+  "max_abs_return_change": 0.0001040541210488577,
+  "n_tickers_affected": 29,
+  "n_price_cells_noise_band": 682033,
+  "n_return_cells_noise_band": 843824,
+  "n_cells_appeared": 1,
+  "n_cells_vanished": 0,
+  "top_affected_tickers": [
+    {
+      "ticker": "ARE",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.018045804906475338,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "BXP",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.011186238885717348,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "BMY",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.01133191359752539,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "FITB",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.009052366088389996,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "DE",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.0027093359132568384,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "LII",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.003954708160039622,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "HST",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.016549924417855633,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "ITW",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.0062145799527134615,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "PCG",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.005130337713477817,
+      "n_return_cells": 0
+    },
+    {
+      "ticker": "O",
+      "n_price_cells": 2261,
+      "max_abs_rel_change": 0.004669256422647372,
+      "n_return_cells": 0
+    }
+  ]
+}
